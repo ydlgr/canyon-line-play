@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta name="robots" content="noindex,nofollow">
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Canyon Line</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status {
+    position: fixed; inset: 0; background: #10191c; color: #f2f1e8;
+    font: 1rem -apple-system, system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem; text-align: center; padding: 1rem;
+}
+#status strong { font-size: clamp(1.7rem,6vw,3rem); letter-spacing: .14em; }
+#status-progress { width: min(72vw,22rem); accent-color: #efb969; }
+#status-notice { max-width: 32rem; line-height: 1.45; color: #c6d6d8; }
+#retry { font: inherit; border: 0; padding: .8rem 2rem; background: #efb969; color: #10191c; border-radius: .25rem; }
+</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status" role="status">
+            <strong>CANYON LINE</strong>
+            <progress id="status-progress"></progress>
+            <div id="status-notice">Connecting…</div>
+            <button type="button" id="retry" hidden>Retry</button>
+        </div>
+        <script src="boot-v3.js"></script>
+        <script>
+const GODOT_CONFIG = {"args": ["--", "first-shift"], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": false, "fileSizes": {"index.wasm": 38034280, "index.50b7cac83772cbba.pck": 16730792}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "mainPack": "index.50b7cac83772cbba.pck"};
+const overlay = document.getElementById('status');
+const meter = document.getElementById('status-progress');
+const label = document.getElementById('status-notice');
+const retryButton = document.getElementById('retry');
+retryButton.onclick = () => window.location.reload();
+function fail(error) {
+    if (!retryButton.hidden) return;
+    meter.hidden = true;
+    label.textContent = error.message || String(error);
+    retryButton.hidden = false;
+}
+window.addEventListener('gamebooterror', event => fail(event.detail));
+async function start() {
+    if (typeof Engine === 'undefined' || !window.pako) throw new Error('Game loader unavailable. Check your connection and retry.');
+    const missing = Engine.getMissingFeatures({threads: false});
+    if (missing.length) throw new Error('Browser support required: ' + missing.join(', '));
+    const engine = new Engine(GODOT_CONFIG);
+    await engine.startGame({onProgress(current,total) {
+        if (!retryButton.hidden || !total) return;
+        meter.max = total;
+        meter.value = current;
+        label.textContent = current === total ? 'Starting…' : 'Loading ' + Math.floor(100 * current / total) + '%';
+    }});
+    overlay.remove();
+}
+start().catch(fail);
+</script>
+</body>
+</html>

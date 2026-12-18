@@ -1,0 +1,47 @@
+# Son Gece Amsterdam · Staalstraat
+
+Oyunda kullanılan varlıklar ve dönüştürme bilgileri aşağıda. Dosya adları yayımlanan oyunun `dilim/` dizinine göre verildi. Kaynak arşivler ve ham FBX dosyaları dağıtıma dahil edilmedi.
+
+## Karakterler
+
+- `cast.glb` içinde Rikindle3D’nin [Male City Zombie](https://opengameart.org/content/male-city-zombie-ready-for-use-in-game-engines) karakteri ve paketindeki hareketler kullanıldı. [OpenGameArt arşiv kopyası](https://github.com/zuujis-cc0/opengameart-3d-art-15/tree/dd159f9783815a3fb1e47758ba2ef7db91f08a1d) model için CC0 bildiriyor. [Dead Streets](https://github.com/apoorvsingh090/dead-streets/tree/13e612328ed3154a3233aad45fd1ee1b27a50623) uyarlamasının iskeleti kullanıldı. Kaynak paketteki Mixamo hareketleri yeniden hedeflenip oyuna gömüldü. Adobe hareketleri için bağımsız yeniden dağıtım lisansı verilmez. [Adobe Mixamo SSS](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html)
+- Aynı dosyadaki beş karakter [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9) modellerinden uyarlandı. © 2020 Microsoft, [MIT](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/rocketbox.txt). Male Adult 03 iri enfekte, 06 koşan, 05 Piet. Female Adult 04 çağıran, 08 Ada. Ağırlıklar, kemikler, hareketler, boy ve enfekte dokuları uyarlandı.
+
+## Eller, silahlar ve ışık
+
+- `pistol.glb` için [FPS pistol animations](https://sketchfab.com/3d-models/fps-pistol-animations-0d7a343dcb6f401197a73c91aee93f6d) · [Cransh](https://sketchfab.com/ccransh), kollar bumstrum, Springfield XD Mod.2 raimeiyonke · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Dosya kaynağı](https://github.com/AliGCoder/zombie-alley/tree/7ad83e615d1c48cdee7c54b349aecbddb54ed303). PBR malzeme dönüşümü, animasyon kesimi ve levye tutuşu.
+- `pump.glb` için [FPS Arms remington (shotgun)](https://sketchfab.com/3d-models/fps-arms-remington-shotgun-e68ef617fe8a48cca8610d016ffd5881) · Cransh, Remington 870 tris09 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Dosya kaynağı](https://github.com/williamlucacosta/zombie-shooter/tree/3dcb94949d6108dee9ddbba474b28f0ca100b5f1). Animasyon hızı ve yerleşim değiştirildi.
+- `bar.glb` için [Crowbar 01](https://polyhaven.com/a/crowbar_01), `sky.hdr` için [Bethnal Green Entrance](https://polyhaven.com/a/bethnal_green_entrance) · Poly Haven [CC0](https://polyhaven.com/license). [Model arşivi](https://github.com/zuujis-cc0/polyhaven-models-tools-and-equipment/tree/9a50b7d385bd29d967c3c2e8c20a4040e8f10ed0), HDRI için Zombie Alley arşivi. Ortam haritası küçültüldü. GLB dosyalarında Meshopt ve WebP kullanıldı.
+
+## Ses kayıtları
+
+`sfx/` klasöründeki ilk 17 dosya için [Valle Morta kayıt kataloğundaki](https://github.com/Leonxlnx/valle-morta/tree/80da19aa250ad51e692153cdc2d88b59228a7490) dosya bazlı kaynak ve işlem bilgileri kullanıldı. Diğer üç kayıt doğrudan kesilip MP3 biçimine çevrildi.
+
+| Dosya | Kayıt | Sanatçı | Kaynak | Lisans | İşlem |
+|---|---|---|---|---|---|
+| bell_toll.mp3 | Montbell (Bonsho) von Japan | Vurca | https://freesound.org/people/Vurca/sounds/397352/ | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | freesound preview mp3 of sound 397352 @0.25s +12s; mono 44.1 kHz MP3, fade-out, peak normalise |
+| blood_splat_1.mp3 | Blood Splat | Vikra9409 | https://freesound.org/people/Vikra9409/sounds/825524/ | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | freesound preview mp3 of sound 825524 @0s +0.8s; mono 44.1 kHz MP3, fade-out, peak normalise |
+| dry_fire.mp3 | Equipment clicks III | LFA | https://opengameart.org/content/equipment-clicks-iii | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | clicks.wav @0.85s +0.14s; mono/stereo MP3 convert, peak normalise |
+| impact_flesh_1.mp3 | WET SLAP NOISE | MaddieCooper | https://freesound.org/people/MaddieCooper/sounds/811615/ | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | freesound preview mp3 of sound 811615 @0s +0.5s; mono 44.1 kHz MP3, fade-out, peak normalise |
+| impact_stone_1.mp3 | 75 CC0 breaking / falling / hit sfx | rubberduck | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | bfh1_rock_hit_01.ogg @0s +1.0s; mono/stereo MP3 convert, peak normalise |
+| pistol_mag_in.mp3 | Handgun Reload Sound Effect | zer0_sol | https://opengameart.org/content/handgun-reload-sound-effect | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | reload.wav @0.56s +0.45s; mono 44.1 kHz MP3, fade-out, peak normalise |
+| pistol_mag_out.mp3 | A small pistol's magazine being removed | serøutōnin--deprivəd | https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/719243/ | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | freesound preview mp3 of sound 719243 @0s +0.45s; mono 44.1 kHz MP3, fade-out, peak normalise |
+| pistol_shot_1.mp3 | The Free Firearm Sound Library (Walther PPQ 9 mm, near) | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | https://opengameart.org/content/the-free-firearm-sound-library | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | X_39P.wav @1.38s +1.8s; mono 44.1 kHz MP3, fade-out, peak normalise |
+| shell_drop_1.mp3 | Brass bullet shell casing drop onto concrete, multiple takes | GrayJoy | https://freesound.org/people/GrayJoy/sounds/210102/ | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | freesound preview mp3 of sound 210102 @2.28s +0.8s; mono 44.1 kHz MP3, fade-out, peak normalise |
+| step_stone_1.mp3 | Fantozzi's Footsteps (Grass/Sand & Stone) | Fantozzi | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Fantozzi-StoneL1.ogg @0s +0.5s; mono/stereo MP3 convert, peak normalise |
+| step_stone_2.mp3 | Fantozzi's Footsteps (Grass/Sand & Stone) | Fantozzi | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Fantozzi-StoneL2.ogg @0s +0.5s; mono/stereo MP3 convert, peak normalise |
+| zombie_attack_1.mp3 | 16 Monster Growls | StarNinjas | https://opengameart.org/content/16-monster-growls | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | monster.6.ogg @0s +1.4s; mono/stereo MP3 convert, peak normalise |
+| zombie_death_1.mp3 | 16 Monster Growls | StarNinjas | https://opengameart.org/content/16-monster-growls | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | monster.10.ogg @0s +1.3s; mono/stereo MP3 convert, peak normalise |
+| zombie_hurt_1.mp3 | 16 Monster Growls | StarNinjas | https://opengameart.org/content/16-monster-growls | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | monster.2.ogg @0s +0.9s; mono/stereo MP3 convert, peak normalise |
+| zombie_idle_1.mp3 | Zombie moans | Darsycho | https://opengameart.org/content/zombie-moans | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | moans.ogg @0s +3.5s; mono/stereo MP3 convert, peak normalise |
+| zombie_idle_3.mp3 | Zombie noises and moans | ianzazz | https://opengameart.org/content/zombie-noises-and-moans | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | zombienoise1.ogg @0s +2.2s; mono/stereo MP3 convert, peak normalise |
+| zombie_run_1.mp3 | 80 CC0 creature SFX (scream_01) | Chasersgaming | https://opengameart.org/content/80-cc0-creature-sfx | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | scream_01.ogg @0s +0.9s; mono 44.1 kHz MP3, fade-out, peak normalise |
+| fire.mp3 | Fireplace Sound Loop | PagDev | [OpenGameArt](https://opengameart.org/content/fireplace-sound-loop) | CC0 | 10 saniye, döngü |
+| pump.mp3 | The Free Firearm Sound Library · Mossberg | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | [Arşiv](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) | CC0 | N_26P.wav, 0,77 saniyeden başlayan 1,58 saniye, mono |
+| glass.mp3 | Impact Sounds | Kenney | [Kenney](https://kenney.nl/assets/impact-sounds) · [kopya](https://github.com/cktang88/3d-fps/tree/d39095ef186bbda391dc28b683a1ceca6662b204) | CC0 | Cam kırılması, MP3 |
+
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Lisans denetiminde silah dosyalarının içine yazılmış sanatçı ve lisans alanları, Microsoft’un ve ses kütüphanesinin lisans metinleri, erişilemeyen özgün sayfalar içinse arşivlerin varlık listeleri kullanıldı. Her özgün yayın sayfası ayrıca doğrulanamadı.
+
+## Altyapı
+
+[Three.js](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/three.txt) MIT, [Meshoptimizer](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/meshoptimizer.txt) MIT. Yazı tipleri [Anton](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/anton.txt), [Oswald](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/oswald.txt), [IBM Plex Mono](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/ibm-plex-mono.txt) · SIL OFL 1.1.

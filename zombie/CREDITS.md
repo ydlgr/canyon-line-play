@@ -1,6 +1,6 @@
 # Son Gece Amsterdam · Staalstraat
 
-Oyunda kullanılan varlıklar ve dönüştürme bilgileri aşağıda. Dosya adları yayımlanan oyunun `dilim/` dizinine göre verildi. Kaynak arşivler ve ham FBX dosyaları dağıtıma dahil edilmedi.
+Oyunda kullanılan varlıklar ve dönüştürme bilgileri aşağıda. Aksi belirtilmedikçe dosya adları yayımlanan oyunun `dilim/` dizinine göre verildi. Kaynak arşivler ve ham FBX dosyaları dağıtıma dahil edilmedi.
 
 ## Karakterler
 
@@ -45,3 +45,41 @@ Oyunda kullanılan varlıklar ve dönüştürme bilgileri aşağıda. Dosya adla
 ## Altyapı
 
 [Three.js](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/three.txt) MIT, [Meshoptimizer](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/meshoptimizer.txt) MIT. Yazı tipleri [Anton](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/anton.txt), [Oswald](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/oswald.txt), [IBM Plex Mono](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/ibm-plex-mono.txt) · SIL OFL 1.1.
+
+## His odası · `his/`
+
+### SLOTENMAKER köşesi
+
+ambientCG · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Her satırın dosya köküne `_Color.webp`, `_NormalGL.webp` ve `_Roughness.webp` eklenir. Arşivdeki 1K JPG haritalar WebP biçimine dönüştürüldü. Renk haritası sRGB, normal ve pürüzlülük haritaları doğrusal veridir.
+
+| Dosya kökü | Yüzey | Arşiv |
+|---|---|---|
+| [Bricks003](https://ambientcg.com/view?id=Bricks003) | Tuğla | [CC0 arşivi](https://github.com/zuujis-cc0/ambientcg-materials-bricks/tree/a5bb36915503b5c6656a1e9131c101b70493b43f) |
+| [Bricks006](https://ambientcg.com/view?id=Bricks006) | Tuğla | [CC0 arşivi](https://github.com/zuujis-cc0/ambientcg-materials-bricks/tree/a5bb36915503b5c6656a1e9131c101b70493b43f) |
+| [PavingStones013](https://ambientcg.com/view?id=PavingStones013) | Klinker | [CC0 arşivi](https://github.com/zuujis-cc0/ambientcg-materials-paving-stones/tree/da62ac0b2a4186f7498a96b3d510bdbad06cb685) |
+| [PaintedWood007A](https://ambientcg.com/view?id=PaintedWood007A) | Boyalı ahşap | [CC0 arşivi](https://github.com/zuujis-cc0/ambientcg-materials-painted-wood/tree/79c8dd621f8b222bc7cbdfbba1f6507ed12fa293) |
+| [Concrete002](https://ambientcg.com/view?id=Concrete002) | Taş basamak ve eşikler | [CC0 arşivi](https://github.com/zuujis-cc0/ambientcg-materials-concrete/tree/d1ceaaa85373c38fa812616db114e285edd8365a) |
+| [Metal019](https://ambientcg.com/view?id=Metal019) | Metal | [CC0 arşivi](https://github.com/zuujis-cc0/ambientcg-materials-metal/tree/0a6eece644b53edf934906e2ad4de31463176fc9) |
+
+### Tüfek ve eller
+
+`m4a1.glb`, `arms_basecolor.webp`, `arms_normal.webp` · [M4A1](https://sketchfab.com/3d-models/m4a1-40d8ef818c7549a896371cbb1f64fec6) Firewarden ve [Fps arms](https://sketchfab.com/3d-models/fps-arms-9452ce4cddde4110a4fd73e555a8e412) bumstrum (DJMaesen) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kaynak ve lisans bildirimi [cktang88/3d-fps](https://github.com/cktang88/3d-fps/tree/d39095ef186bbda391dc28b683a1ceca6662b204/public/assets/models/fp) arşivinden. Arşivdeki yeniden iskeletlendirilmiş sürümün kamera yerleşimi, geri tepmesi ve şarjör hareketi oyuna uyarlandı.
+
+### Müzik ve ek kayıtlar
+
+Sekiz ölçülük özgün döngü ve öldürme vurgusu Web Audio ile sentezlenir. Bas, vurmalılar ve distorsiyonlu melodi çatışma yoğunluğuyla birlikte değişir. Müzikte dış ses örneği kullanılmadı.
+
+İlk sekiz kayıt yukarıdaki Valle Morta kataloğundan. İki Mossberg atışında başlangıç sessizliği kesildi ve bitiş kademeli kısıldı.
+
+| Dosya | Kayıt | Sanatçı | Kaynak | Lisans | İşlem |
+|---|---|---|---|---|---|
+| pistol_shot_2.mp3 | The Free Firearm Sound Library (Walther PPQ 9 mm, near) | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | https://opengameart.org/content/the-free-firearm-sound-library | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | X_39P.wav @6.42s +1.8s, mono 44.1 kHz MP3, fade-out, peak normalise |
+| pistol_shot_3.mp3 | The Free Firearm Sound Library (Walther PPQ 9 mm, near) | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | https://opengameart.org/content/the-free-firearm-sound-library | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | X_39P.wav @10.63s +1.8s, mono 44.1 kHz MP3, fade-out, peak normalise |
+| rifle_shot_1.mp3 | The Free Firearm Sound Library (AK-47 folder) | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | https://opengameart.org/content/the-free-firearm-sound-library | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | C_28P.wav @3.24s +2.6s, mono/stereo MP3 convert, peak normalise |
+| rifle_shot_2.mp3 | The Free Firearm Sound Library (AK-47 folder) | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | https://opengameart.org/content/the-free-firearm-sound-library | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | C_34P.wav @5.155s +3.0s, mono/stereo MP3 convert, peak normalise |
+| rifle_shot_3.mp3 | The Free Firearm Sound Library (AK-47 folder) | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | https://opengameart.org/content/the-free-firearm-sound-library | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | C_34P.wav @9.11s +3.0s, mono/stereo MP3 convert, peak normalise |
+| rifle_shot_4.mp3 | The Free Firearm Sound Library (AK-47 folder) | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | https://opengameart.org/content/the-free-firearm-sound-library | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | C_36P.wav @0.61s +3.0s, mono/stereo MP3 convert, peak normalise |
+| zombie_death_2.mp3 | 16 Monster Growls | StarNinjas | https://opengameart.org/content/16-monster-growls | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | monster.13.ogg @0s +1.2s, mono/stereo MP3 convert, peak normalise |
+| zombie_death_3.mp3 | Zombie noises and moans | ianzazz | https://opengameart.org/content/zombie-noises-and-moans | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | zombienoise3.ogg @0s +0.8s, mono/stereo MP3 convert, peak normalise |
+| pump1.mp3 | The Free Firearm Sound Library · Mossberg | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | [Mossberg](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/tree/beb2f4041f3d6740fa0aeaf0e71159bd65a78c1b/Master%20Tracks/Mossberg) | CC0 | N_1.wav, 1,6 sn, MP3 |
+| pump12.mp3 | The Free Firearm Sound Library · Mossberg | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | [Mossberg](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/tree/beb2f4041f3d6740fa0aeaf0e71159bd65a78c1b/Master%20Tracks/Mossberg) | CC0 | N_12.wav, 1,6 sn, MP3 |

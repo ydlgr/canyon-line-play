@@ -83,3 +83,9 @@ Sekiz ölçülük özgün döngü ve öldürme vurgusu Web Audio ile sentezlenir
 | zombie_death_3.mp3 | Zombie noises and moans | ianzazz | https://opengameart.org/content/zombie-noises-and-moans | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | zombienoise3.ogg @0s +0.8s, mono/stereo MP3 convert, peak normalise |
 | pump1.mp3 | The Free Firearm Sound Library · Mossberg | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | [Mossberg](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/tree/beb2f4041f3d6740fa0aeaf0e71159bd65a78c1b/Master%20Tracks/Mossberg) | CC0 | N_1.wav, 1,6 sn, MP3 |
 | pump12.mp3 | The Free Firearm Sound Library · Mossberg | Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney | [Mossberg](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/tree/beb2f4041f3d6740fa0aeaf0e71159bd65a78c1b/Master%20Tracks/Mossberg) | CC0 | N_12.wav, 1,6 sn, MP3 |
+
+## Hikâye · Staalstraat
+
+Bölüm 3, yukarıdaki Staalstraat ve his odası varlıklarını kullanır. Kıyılar, açılır köprü, vinç ve sahneye özel mimari Three.js ile oluşturuldu. Oyun Türkçe altyazı gösterir. Türkçe ses bulunan tarayıcılarda Web Speech API kullanılır.
+
+`bolum3/once*.jpg` ve `sonra*.jpg` oyun içi çekimlerdir. `acilis.mp4` ile `final.mp4` için oyun içi görüntüler ve yukarıda listelenen CC0 efektler kullanıldı. `plan0.jpg` ile `plan3.jpg` arasındaki dört konsept kare bu proje için OpenAI görsel üretimiyle hazırlandı. Bu kareler oyundaki grafiklerin performansını veya görünümünü temsil etmez. Rapor sayfasındaki Anton yazı tipi SIL OFL 1.1 ile dağıtılır.

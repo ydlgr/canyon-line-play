@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Son Gece • Önce ve sonra</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1180px;
+        padding: 3vw;
+        background: #0b1015;
+        color: #f4efe4;
+        font-family: system-ui, sans-serif;
+      }
+      header,
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 48px);
+        letter-spacing: -0.05em;
+        margin: 12px 0;
+      }
+      a {
+        color: #ffcca0;
+        text-underline-offset: 4px;
+      }
+      p {
+        color: #c3cdd5;
+        line-height: 1.55;
+        max-width: 760px;
+        margin-top: 8px;
+      }
+      b {
+        color: #ff634d;
+        font: 700 14px monospace;
+        letter-spacing: 0.1em;
+      }
+      section {
+        margin: 28px 0 42px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 12px 0;
+      }
+      .frame {
+        position: relative;
+        aspect-ratio: 1.6;
+        background: #141a21;
+        --reveal: 50%;
+        isolation: isolate;
+      }
+      .frame img,
+      .frame input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+      .frame img:nth-child(2) {
+        clip-path: inset(0 0 0 var(--reveal));
+      }
+      .frame input {
+        opacity: 0;
+        cursor: ew-resize;
+        z-index: 2;
+      }
+      .frame:focus-within {
+        outline: 2px solid #ffc891;
+      }
+      .frame i {
+        position: absolute;
+        top: 0;
+        left: var(--reveal);
+        width: 2px;
+        height: 100%;
+        background: #fff;
+        box-shadow: 0 0 4px #000;
+      }
+      .frame i:after {
+        content: '‹  ›';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #eee9dc;
+        color: #0c1116;
+        line-height: 38px;
+        text-align: center;
+        width: 38px;
+        border-radius: 50%;
+        font-style: normal;
+        font-weight: bold;
+      }
+      nav {
+        padding: 10px 0;
+        font: 14px monospace;
+      }
+      footer {
+        padding: 20px 0;
+        border-top: 1px solid #45505a;
+      }
+    </style>
+  </head>
+  <body>
+    <header><b>××× &nbsp; SON GECE / AMSTERDAM</b><a href="../?scene=dilim">Staalstraat’ı oyna ↗</a></header>
+    <h1>Önce ve sonra</h1>
+    <p>
+      Çizgiyi sürükleyerek aynı kameradan alınan iki kareyi karşılaştır. İlk sürümün kadrajları sahne
+      tariflerine göre yeniden kuruldu. Yakın plan için zombiler elle yerleştirildi.
+    </p>
+    <main></main>
+    <footer>
+      <a href="../CREDITS.md">Modeller ve sesler</a
+      ><a href="https://github.com/ydlgr/zombie-amsterdam/tree/main/shots/dilim"
+        >Testler ve hareket kareleri ↗</a
+      >
+    </footer>
+    <script>
+      for (const [id, title] of [
+        ['01', 'Nieuwmarkt · Yakın plan'],
+        ['02', 'Staalstraat · Eczane ve köprü'],
+      ]) {
+        const section = document.createElement('section')
+        section.id = 'kare' + id
+        section.innerHTML =
+          '<h2><b>' +
+          id +
+          ' / </b>' +
+          title +
+          '</h2><div class="frame"><img src="' +
+          id +
+          '-once.jpg" alt="' +
+          title +
+          ' ilk sürüm"><img src="' +
+          id +
+          '-sonra.jpg" alt="' +
+          title +
+          ' güncel sürüm"><i></i><input aria-label="' +
+          title +
+          ' karşılaştırma çizgisi" type="range" min="0" max="100" value="50"></div><nav><a href="' +
+          id +
+          '-once.jpg">← Önce</a><a href="../?scene=' +
+          id +
+          '">3B sahne</a><a href="' +
+          id +
+          '-sonra.jpg">Sonra →</a></nav>'
+        const input = section.querySelector('input')
+        input.oninput = () => input.parentElement.style.setProperty('--reveal', input.value + '%')
+        document.querySelector('main').append(section)
+      }
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    </script>
+  </body>
+</html>

@@ -2,6 +2,17 @@
 
 Oyunda kullanılan varlıklar ve dönüştürme bilgileri aşağıda. Aksi belirtilmedikçe dosya adları yayımlanan oyunun `dilim/` dizinine göre verildi. Kaynak arşivler ve ham FBX dosyaları dağıtıma dahil edilmedi.
 
+## Mahalle turu
+
+Staalstraat hikâye haritası, aşağıdaki rıhtım ve eczane modellerini bütün sokaklarda kullanır. Bu turda eklenen iki dosyanın özgün geometrileri [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Modeller oyun haritasının ölçülerine göre tasarlandı. Tuğla, taş, boyalı ahşap ve metal yüzeylerde aşağıda listelenen ambientCG dokuları kullanılır.
+
+| Model | İçerik | Blender kaynağı |
+| --- | --- | --- |
+| `kade/landmarks.glb` | De Waag, Zuiderkerk ve çan kulesinin dış cepheleri, kemerler, saatler, çan ve çatı süsleri | [landmarks.py](https://github.com/ydlgr/zombie-amsterdam/blob/main/scripts/kade/landmarks.py) |
+| `kade/waterfront.glb` | Köprü korkuluğu, can simidi, bağlama babası, bisiklet demiri, çiçeklik, tenteli vitrin, ekmekler, saatler, mumlar, kilitler ve balıklar | [waterfront.py](https://github.com/ydlgr/zombie-amsterdam/blob/main/scripts/kade/waterfront.py) |
+
+`sokaklar/once*.jpg` kareleri aa914b9 kaynak sürümünden, `sokaklar/sonra*.jpg` kareleri mahalle güncellemesinden alındı. İki çekimde de arayüz kapalı. Kamera ve oyun ayarları [neighbourhood.mjs](https://github.com/ydlgr/zombie-amsterdam/blob/main/tests/neighbourhood.mjs) içinde.
+
 ## İki köşe
 
 Bu teslimde eklenen model ve efektler `kade/` klasöründe. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) modellerinin sanatçıları, orijinal eserleri ve yapılan değişiklikler aşağıda. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) kaynaklar ayrıca işaretlendi.

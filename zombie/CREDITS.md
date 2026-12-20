@@ -2,6 +2,25 @@
 
 Oyunda kullanılan varlıklar ve dönüştürme bilgileri aşağıda. Aksi belirtilmedikçe dosya adları yayımlanan oyunun `dilim/` dizinine göre verildi. Kaynak arşivler ve ham FBX dosyaları dağıtıma dahil edilmedi.
 
+## İki köşe
+
+Bu teslimde eklenen model ve efektler `kade/` klasöründe. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) modellerinin sanatçıları, orijinal eserleri ve yapılan değişiklikler aşağıda. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) kaynaklar ayrıca işaretlendi.
+
+| Dosya | Eser ve sanatçı | Lisans ve uyarlama |
+| --- | --- | --- |
+| `motors.glb` | [Mercedes 190E EVO 1982](https://sketchfab.com/3d-models/mercedes-190e-evo-1982-3d-model-free-15e5576f4b724f2db357165caed3492b) · Betier Models | CC BY 4.0 · Kapı kesildi, iç panel ve plaka eklendi. |
+| `motors.glb` | [Peugeot 206](https://sketchfab.com/3d-models/peugeot-206-dc25a117378545e7a804c8594aa86938) · Alvier | CC BY 4.0 · Sivil araç ve Hollanda polis şeritli, döner mavi ışıklı devriye aracı. |
+| `motors.glb` | [E92 Barnfind](https://sketchfab.com/3d-models/e92-barnfind-550c4113c2a34b0693e9ee6e7773d840) · Tushar Singh | CC BY 4.0 · Kararmış kaporta, camları sökülmüş iç mekân ve motor yangını. |
+| `motors.glb` | [Ford Fiesta WRC](https://sketchfab.com/3d-models/ford-fiesta-wrc-8b3f0c6876c74c0480ca04e698582db3) · kevin | CC BY 4.0 · Kırık camlı araç ve alarm. |
+| `quay.glb`, `elm-*.webp` | [High Detail Elm Tree Collection](https://sketchfab.com/3d-models/high-detail-elm-tree-collection-0fee36ee370244688c91ab430f87b039) · Jagobo | CC BY 4.0 · İki karaağaç ve bir uzak görünüm. Sonbahar dokuları, ölçek ve yaprak yoğunluğu ayarlandı. |
+| `lamp.glb` | Poly Haven · [Street Lamp 01](https://polyhaven.com/a/street_lamp_01) | CC0 · Cam, ampul ve çevre ışığı ayarlandı. [Arşiv](https://github.com/standardagents/jevpilot/tree/e1beeb13b9a928fb76f167f86af584f4ce9cf180/public/models/street_lamp_01) |
+| `covered_car_1k.glb` | Poly Haven · MP · [Covered Car](https://polyhaven.com/a/covered_car) | CC0 · GLB ve WebP dönüşümü. [Arşiv](https://github.com/rawprogress/fable-cities/tree/aea8b1035030952555395de0c1de14ba693a1427/public/assets/shared/models/covered_car) |
+| `pbr_barrel_stove.glb` | Poly Haven · MP · [Barrel Stove](https://polyhaven.com/a/barrel_stove) | CC0 · Ölçek, sıkıştırma ve ateş yerleşimi. [Arşiv](https://github.com/muhammetarbag/zombie-apocalypse/blob/cf93cbf882b37e06cd0595a776587dd6eaeb0ec0/assets/models/pbr/pbr_barrel_stove.glb) |
+| `Flame02_16x4.webp`, `SmallFlame01_16x4.webp`, `WispySmoke01_8x8.webp` | Unity Labs Paris · Thomas Iché · [Free VFX Image Sequences and Flipbooks](https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks) | CC0 · Kareler arası geçiş, kenar yumuşatma ve WebP sıkıştırma. [Alev ve duman](https://github.com/g0ddest/renethack/tree/9bde1b91693183640c6c5fecf904df451240a2c8/client/godot/art/cc0/unity-labs/flipbooks) · [Küçük alev](https://github.com/ezEngine/content/tree/f10af7be5d67f070f15879d0b6cf4dd3e2b3bcb0/ParticleFX/Unity) |
+| `houses.glb`, `stores.glb`, `quay.glb` içindeki bisiklet, dökülmüş yapraklar ve yüzen ev | Son Gece Amsterdam için Blender'da hazırlandı. Kaynak modeller `scripts/kade/` içinde. | Özgün model geometrileri CC0. Karaağaçlar ve araçlar yukarıdaki CC BY 4.0 lisansını korur. |
+
+Araçların amblemsiz kaporta ve jantları ile karaağaçların ara dosyaları [DeniSpasovski/mini-games model arşivinden](https://github.com/DeniSpasovski/mini-games/blob/63427ac1f2d5c6db087af377c12a18feedb4530f/public/models/CREDITS.md) alındı. Kaporta, cam ve jant malzemeleri yeniden kuruldu. Araçlar Blender'da birleştirildi, plaka ve yerel ayrıntılar eklendi. Geometri Meshopt ile sıkıştırıldı. Renk, normal ve pürüzlülük katmanları için oyundaki [ambientCG](https://ambientcg.com/) CC0 malzemeleri kullanıldı. Önceden kullanılan silah, karakter ve seslerin kendi lisansları aşağıda.
+
 ## Karakterler
 
 - `cast.glb` içinde Rikindle3D’nin [Male City Zombie](https://opengameart.org/content/male-city-zombie-ready-for-use-in-game-engines) karakteri ve paketindeki hareketler kullanıldı. [OpenGameArt arşiv kopyası](https://github.com/zuujis-cc0/opengameart-3d-art-15/tree/dd159f9783815a3fb1e47758ba2ef7db91f08a1d) model için CC0 bildiriyor. [Dead Streets](https://github.com/apoorvsingh090/dead-streets/tree/13e612328ed3154a3233aad45fd1ee1b27a50623) uyarlamasının iskeleti kullanıldı. Kaynak paketteki Mixamo hareketleri yeniden hedeflenip oyuna gömüldü. Adobe hareketleri için bağımsız yeniden dağıtım lisansı verilmez. [Adobe Mixamo SSS](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html)

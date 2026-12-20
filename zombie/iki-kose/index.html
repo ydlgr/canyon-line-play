@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10171b" />
+    <title>Groenburgwal ve eczane · Son Gece Amsterdam</title>
+    <style>
+      @font-face {
+        font-family: Anton;
+        src: url(../bolum3/anton-latin-400-normal.woff2);
+      }
+      @font-face {
+        font-family: Anton;
+        src: url(../bolum3/anton-latin-ext-400-normal.woff2);
+        unicode-range: U+0100-024F;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #10171b;
+        color: #efe9dd;
+        font:
+          16px/1.53 Arial,
+          sans-serif;
+        --amber: #ffc47b;
+        --red: #f35a42;
+        --line: #364247;
+      }
+      main,
+      header {
+        width: min(1190px, 93vw);
+        margin: auto;
+      }
+      header,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        height: 70px;
+      }
+      header a,
+      button,
+      .small,
+      nav a {
+        font:
+          700 12px/1.35 ui-monospace,
+          monospace;
+        letter-spacing: 1px;
+      }
+      header .logo {
+        color: #fff;
+        font:
+          21px Anton,
+          sans-serif;
+        letter-spacing: 0.6px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .logo i {
+        color: var(--red);
+        font: 900 23px/1 Arial;
+        letter-spacing: -1px;
+      }
+      a {
+        color: var(--amber);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      nav a {
+        white-space: nowrap;
+      }
+      nav .play {
+        color: #10171b;
+        background: var(--amber);
+        padding: 11px 16px;
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(32px, 4.6vw, 63px)/1.13 Anton,
+          sans-serif;
+        margin: 7px 0 0;
+        text-transform: uppercase;
+      }
+      h2 {
+        font-size: 30px;
+      }
+      .small {
+        color: var(--amber);
+        margin: 0;
+      }
+      .row {
+        margin: 27px 0 18px;
+        align-items: end;
+      }
+      button {
+        color: #d8dddb;
+        background: none;
+        cursor: pointer;
+        border: 1px solid #536066;
+        padding: 10px 12px;
+      }
+      button:hover,
+      button[aria-pressed='true'] {
+        color: var(--amber);
+        border-color: var(--amber);
+      }
+      #rail {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding: 3px 1px 9px;
+        scrollbar-color: #58666b transparent;
+      }
+      #rail button {
+        white-space: nowrap;
+        border-radius: 1px;
+        font-size: 12px;
+        letter-spacing: 0;
+        padding: 8px 12px;
+      }
+      figure {
+        margin: 0;
+      }
+      .stage {
+        position: relative;
+        aspect-ratio: 1.6;
+        background: #0a1014;
+        overflow: hidden;
+        --pct: 37%;
+        isolation: isolate;
+        border: 1px solid #394348;
+      }
+      .stage img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        object-fit: cover;
+      }
+      #old {
+        clip-path: inset(0 calc(100% - var(--pct)) 0 0);
+      }
+      #divider {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 2px;
+        left: var(--pct);
+        background: #fff8e9;
+        box-shadow: 0 0 12px #000;
+        pointer-events: none;
+      }
+      #divider b {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        background: #fff8e9;
+        color: #111;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+      }
+      .stage span {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: #0b1115dc;
+        color: white;
+        padding: 7px 11px;
+        font: bold 12px monospace;
+        letter-spacing: 1px;
+      }
+      .stage .right {
+        left: auto;
+        right: 16px;
+        color: var(--amber);
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+      }
+      .stage:focus-within {
+        outline: 2px solid var(--amber);
+        outline-offset: 3px;
+      }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 12px;
+        padding: 14px 0 22px;
+        color: #c0cccf;
+      }
+      figcaption a {
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      p {
+        margin: 0;
+      }
+      section {
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      section p {
+        color: #b4c3c6;
+        margin: 11px 0;
+        max-width: 70ch;
+      }
+      footer {
+        padding: 14px 0 42px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: #98acb2;
+      }
+      #details {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 14px;
+        padding: 20px 0 32px;
+      }
+      #details a {
+        display: block;
+        color: #f5eee2;
+        font: 600 14px/1.5 monospace;
+      }
+      #details img {
+        width: 100%;
+        aspect-ratio: 1.6;
+        display: block;
+        margin-bottom: 8px;
+        transition: filter 0.25s;
+      }
+      #details a:hover img {
+        filter: brightness(1.16);
+      }
+      #details a:hover {
+        color: var(--amber);
+      }
+      @media (max-width: 720px) {
+        #details {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 1000px) {
+        figure {
+          max-width: min(100%, 117vh);
+          margin: auto;
+        }
+        #rail {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding-bottom: 15px;
+        }
+        .row {
+          max-width: min(100%, 117vh);
+          margin: 22px auto 16px;
+        }
+      }
+      @media (max-width: 720px) {
+        header .logo {
+          font-size: 16px;
+          gap: 7px;
+        }
+        nav a:first-child {
+          display: none;
+        }
+        .row,
+        figcaption {
+          flex-direction: column;
+          align-items: start;
+        }
+        .row {
+          margin: 20px auto 11px;
+          gap: 12px;
+        }
+        section {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .stage span {
+          font-size: 10px;
+          padding: 4px 7px;
+          top: 7px;
+          left: 7px;
+        }
+        .stage .right {
+          right: 7px;
+        }
+        #divider b {
+          height: 31px;
+          width: 31px;
+          font-size: 17px;
+        }
+        button {
+          padding: 8px 10px;
+        }
+        figcaption {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="../?scene=hikaye"><i aria-hidden="true">×××</i> SON GECE AMSTERDAM</a>
+      <nav>
+        <a href="../?scene=hikaye&amp;bench=kade">FPS ÖLÇ</a
+        ><a class="play" href="../?scene=hikaye">BÖLÜMÜ OYNA ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="row">
+        <div>
+          <p class="small" id="counter"></p>
+          <h1 id="title" aria-live="polite"></h1>
+        </div>
+        <div>
+          <button id="fullOld">ÖNCE</button> <button id="both">KARŞILAŞTIR</button>
+          <button id="fullNew">SONRA</button>
+        </div>
+      </div>
+      <div id="rail" aria-label="Kamera açıları"></div>
+      <figure>
+        <div class="stage">
+          <img id="new" alt="Bu sürümde oyun içi görüntü" />
+          <img id="old" alt="ead2904 sürümünde aynı kamera konumu" />
+          <span id="left">ÖNCE</span><span class="right" id="right">SONRA</span>
+          <div id="divider"><b>↔</b></div>
+          <input aria-label="Önce ve sonra ayracını taşı" type="range" min="0" max="100" value="37" />
+        </div>
+        <figcaption>
+          <p id="desc"></p>
+          <div><a id="rawOld" href="#">Önce ↗</a> &nbsp; <a id="rawNew" href="#">Sonra ↗</a></div>
+        </figcaption>
+      </figure>
+      <h2 style="border-top: 1px solid var(--line); padding-top: 27px">Yakından</h2>
+      <div id="details">
+        <a href="sonra10.jpg"><img src="sonra10.jpg" loading="lazy" alt="Açık kapı" />Açık kapı ↗</a
+        ><a href="sonra11.jpg"
+          ><img src="sonra11.jpg" loading="lazy" alt="Şehir bisikletleri" />Şehir bisikletleri ↗</a
+        ><a href="sonra12.jpg"><img src="sonra12.jpg" loading="lazy" alt="Brandalı araç" />Brandalı araç ↗</a
+        ><a href="sonra13.jpg"><img src="sonra13.jpg" loading="lazy" alt="Kafenin içi" />Kafenin içi ↗</a
+        ><a href="sonra14.jpg"><img src="sonra14.jpg" loading="lazy" alt="İlk yardım" />İlk yardım ↗</a
+        ><a href="sonra15.jpg"><img src="sonra15.jpg" loading="lazy" alt="Çiçekçi" />Çiçekçi ↗</a>
+      </div>
+      <section>
+        <div>
+          <p class="small">03 &nbsp; / &nbsp; STAALSTRAAT</p>
+          <h2>Yedi dalga</h2>
+          <p>
+            114 zombinin 93’ü sokağın iki ucundan, köprüden ve rıhtımlardan gelir. İki kepenkten 4 ve 6 zombi
+            çıkar. Altısı yerden kalkar, beşi sudan tırmanır. Her dalga temizlenince 7 saniye ara verilir.
+          </p>
+          <p>
+            Eczane savunmasında bot 10 saniye boyunca sokak dışında kaldı. Görüş alanına giren 8 canlı
+            zombinin 439 duruş örneğinde yarım saniyeyi aşan donma görülmedi. Görev saati aynı kaldı.
+          </p>
+          <a href="../CREDITS.md">Model kaynakları ve lisanslar ↗</a>
+        </div>
+        <div>
+          <p class="small">1890 × 1181 &nbsp; / &nbsp; CHROMIUM</p>
+          <h2>İki sabit kamera</h2>
+          <p>
+            Bulut ortamı görüntüyü işlemcide SwiftShader ile çizdi. Isınma sonrasında her açıdan 8 kare
+            ölçüldü. Rıhtımda 0,30 FPS, eczanede 0,17 FPS çıktı. M4’teki 90 FPS hedefi henüz doğrulanmadı.
+          </p>
+          <p>
+            Tarayıcıdaki test bu iki kamerayı aynı çözünürlükte çalıştırır. Sonuç ekranın yenileme hızıyla
+            sınırlanabilir. Oyun kaydı değişmez.
+          </p>
+          <a href="../?scene=hikaye&amp;bench=kade">Bu cihazda FPS ölç ↗</a>
+        </div>
+      </section>
+      <footer>
+        Önce kareleri ead2904 yayınının 6ee0feb kaynak sürümünden yeniden çekildi. Paylaşılan ekran
+        görüntülerindeki açılar gözle eşleştirildi. Her çiftte kamera konumu ve görüş açısı aynı.
+        Karşılaştırma için oyun arayüzü kapatıldı.
+      </footer>
+    </main>
+    <script>
+      const frames = [
+        [
+          'rihtim',
+          'Rıhtım',
+          'Groenburgwal',
+          0,
+          'Açık kapılı otomobil, dökme demir fener ve sonbahar yapraklarını rıhtımın girişinden gör.',
+        ],
+        [
+          'evler',
+          'Evler',
+          'Kanal evleri',
+          1,
+          'Altı cephe modelinde çatı çizgisi, pencere derinliği, perdeler ve taş söveler değişiyor.',
+        ],
+        [
+          'polis',
+          'Polis',
+          'Devriye aracı',
+          2,
+          'Kaportada çapraz şeritler, camın arkasında iç mekân ve tavanda mavi tepe lambası var.',
+        ],
+        [
+          'tekne',
+          'Tekne',
+          'Yüzen ev',
+          9,
+          'Çelik gövdenin üstünde ahşap kabin, perdeler, saksılar ve güverte korkuluğu bulunuyor.',
+        ],
+        [
+          'eczane',
+          'Eczane',
+          'Ada ile Piet',
+          3,
+          'Piet tezgâha yaslanırken Ada yaralı bacağına sargı uyguluyor.',
+        ],
+        [
+          'dolaplar',
+          'Dolaplar',
+          'Gece nöbeti',
+          8,
+          'İlaç çekmeceleri, şişeler, camlı dolap ve yere saçılmış ilaçlar arka duvarı görünür kılıyor.',
+        ],
+        [
+          'vitrin',
+          'Vitrin',
+          'Eczane önü',
+          6,
+          'Yeşil haçın altından dükkânın içine ve yanındaki çiçekçiye bak.',
+        ],
+        [
+          'ates',
+          'Ateş',
+          'Café de Maan',
+          4,
+          'Varil ateşinde üç alev katmanı, alttan aydınlanan duman ve yuvarlak közler hareket ediyor.',
+        ],
+        [
+          'bedenler',
+          'Bedenler',
+          'Köprü yaklaşımı',
+          5,
+          'Kovalamacadan önce yerde yatan grubun sekiz farklı duruşu var.',
+        ],
+        ['sokak', 'Sokak', 'Staalstraat', 7, 'Sokağa batıdan bakış. Eczane solda, kafe ve kitapçı sağda.'],
+      ]
+      const $ = (id) => document.getElementById(id)
+      const slider = document.querySelector('input')
+      function split(v) {
+        slider.value = v
+        document.querySelector('.stage').style.setProperty('--pct', v + '%')
+        $('divider').hidden = v == 0 || v == 100
+        $('left').hidden = v < 16
+        $('right').hidden = v > 84
+        for (const [id, n] of [
+          ['fullOld', 100],
+          ['fullNew', 0],
+          ['both', -1],
+        ])
+          $(id).setAttribute('aria-pressed', String(n < 0 ? v > 0 && v < 100 : n == v))
+      }
+      slider.oninput = () => split(+slider.value)
+      $('fullOld').onclick = () => split(100)
+      $('fullNew').onclick = () => split(0)
+      $('both').onclick = () => split(50)
+      frames.forEach(([key, name]) => {
+        const b = document.createElement('button')
+        b.textContent = name
+        b.onclick = () => (location.hash = key)
+        $('rail').append(b)
+      })
+      function change() {
+        const n = Math.max(
+          0,
+          frames.findIndex((f) => f[0] === location.hash.slice(1)),
+        )
+        const [, name, title, i, desc] = frames[n]
+        $('old').src = $('rawOld').href = 'once' + i + '.jpg'
+        $('new').src = $('rawNew').href = 'sonra' + i + '.jpg'
+        $('old').alt = name + ' · önce'
+        $('new').alt = name + ' · sonra'
+        $('title').textContent = title.toLocaleUpperCase('tr-TR')
+        $('counter').textContent = 'STAALSTRAAT   /   ' + String(n + 1).padStart(2, '0') + ' — 10'
+        $('desc').textContent = desc
+        Array.from($('rail').children).forEach((b, j) => b.setAttribute('aria-pressed', String(j === n)))
+      }
+      window.onhashchange = change
+      change()
+      split(37)
+    </script>
+  </body>
+</html>

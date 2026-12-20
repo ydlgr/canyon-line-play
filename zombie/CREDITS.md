@@ -2,6 +2,10 @@
 
 This list covers the assets used in the game and how they were adapted. Unless otherwise noted, paths are relative to the published game’s `dilim/` folder. Source archives and raw FBX files are excluded from the build.
 
+## Escape along Groenburgwal
+
+The original geometry for the M4 case, crane markings, boat horn and switch, knitted caps and the synthesized Web Audio horn are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The rifle on the case uses the weapon meshes from the first-person model credited below. The additional clothing and face variations are material tints on the credited character models.
+
 ## Staalstraat improvements
 
 - New arches, doors, steps, railings and plasterwork for `kade/houses.glb`, `kade/quay.glb` and `kade/stores.glb`, plus painted wood and plaster textures, hair cards, muzzle effects and cartridge models, were created for this project. These original contributions are available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The underlying models retain the licenses listed below.
@@ -11,10 +15,11 @@ This list covers the assets used in the game and how they were adapted. Unless o
 
 ## Exploring the district
 
-The Staalstraat story map uses the quay and pharmacy models listed below throughout the district. The original geometry in the following two files is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The models match the scale of the game map. Brick, stone, painted wood and metal surfaces use the ambientCG textures listed below.
+The Staalstraat story map uses the quay and pharmacy models listed below throughout the district. The original geometry in the following three files is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The models match the scale of the game map. Brick, stone, painted wood and metal surfaces use the ambientCG textures listed below.
 
 | Model | Contents | Blender source |
 | --- | --- | --- |
+| `kade/life.glb` | Open casements, curtains, broken glass, washing lines, café furniture, luggage, market stalls and scattered produce | [life.py](https://github.com/ydlgr/zombie-amsterdam/blob/main/scripts/kade/life.py) |
 | `kade/landmarks.glb` | Facades of De Waag, Zuiderkerk and the bell tower, arches, clocks, bell and roof ornaments | [landmarks.py](https://github.com/ydlgr/zombie-amsterdam/blob/main/scripts/kade/landmarks.py) |
 | `kade/waterfront.glb` | Bridge railings, life buoy, mooring bollard, bike rack, planter, awning, storefront, loaves, clocks, candles, locks and fish | [waterfront.py](https://github.com/ydlgr/zombie-amsterdam/blob/main/scripts/kade/waterfront.py) |
 

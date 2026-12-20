@@ -89,3 +89,8 @@ Sekiz ölçülük özgün döngü ve öldürme vurgusu Web Audio ile sentezlenir
 Bölüm 3, yukarıdaki Staalstraat ve his odası varlıklarını kullanır. Kıyılar, açılır köprü, vinç ve sahneye özel mimari Three.js ile oluşturuldu. Oyun Türkçe altyazı gösterir. Türkçe ses bulunan tarayıcılarda Web Speech API kullanılır.
 
 `bolum3/once*.jpg` ve `sonra*.jpg` oyun içi çekimlerdir. `acilis.mp4` ile `final.mp4` için oyun içi görüntüler ve yukarıda listelenen CC0 efektler kullanıldı. `plan0.jpg` ile `plan3.jpg` arasındaki dört konsept kare bu proje için OpenAI görsel üretimiyle hazırlandı. Bu kareler oyundaki grafiklerin performansını veya görünümünü temsil etmez. Rapor sayfasındaki Anton yazı tipi SIL OFL 1.1 ile dağıtılır.
+
+## Staalstraat mahallesi
+
+- `dilim/buren.glb` dosyasındaki iki ek yetişkin karakter, [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9) Male Adult 01 ve Female Adult 01 modellerinden uyarlandı. © 2020 Microsoft, [MIT](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/rocketbox.txt). İskelet, ağırlıklar ve dokular değiştirildi.
+- Uzaktaki karakterlerin geometrisi [meshoptimizer](https://github.com/zeux/meshoptimizer) ile sadeleştirildi. © Arseny Kapoulkine, MIT. Lisans `licenses/meshoptimizer.txt` içinde.

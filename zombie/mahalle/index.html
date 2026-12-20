@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101619" />
+    <title>Staalstraat · Açık mahalle / Son Gece Amsterdam</title>
+    <style>
+      @font-face {
+        font-family: Anton;
+        src: url(../bolum3/anton-latin-400-normal.woff2);
+      }
+      @font-face {
+        font-family: Anton;
+        src: url(../bolum3/anton-latin-ext-400-normal.woff2);
+        unicode-range: U+0100-024F;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --amber: #ffbd73;
+        --line: #364148;
+        --mint: #8fe0bc;
+      }
+      body {
+        margin: 0;
+        background: #0e1519;
+        color: #eee8dc;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main,
+      header {
+        width: min(1170px, 91vw);
+        margin: auto;
+      }
+      header,
+      nav,
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding: 24px 0;
+      }
+      a {
+        text-decoration: none;
+        color: var(--mint);
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .mono,
+      nav a,
+      button,
+      small,
+      .tag {
+        font:
+          600 clamp(11px, 1vw, 13px)/1.42 ui-monospace,
+          monospace;
+        letter-spacing: 0.07em;
+      }
+      h1,
+      h2,
+      .num {
+        font-family: Anton, Impact, sans-serif;
+        font-weight: 400;
+        line-height: 1.04;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(54px, 9vw, 125px);
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+      h2 {
+        font-size: clamp(32px, 5vw, 56px);
+        margin: 10px 0 24px;
+      }
+      p {
+        max-width: 70ch;
+        margin: 12px 0;
+        color: #bdc9cb;
+      }
+      small,
+      .tag {
+        color: var(--amber);
+      }
+      nav {
+        gap: 20px;
+      }
+      .action {
+        display: inline-block;
+        background: var(--amber);
+        color: #152029;
+        padding: 14px 19px;
+        font-weight: 750;
+      }
+      section {
+        padding: 42px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .line {
+        justify-content: space-between;
+        margin: 9px 0 22px;
+      }
+      video,
+      img {
+        width: 100%;
+        display: block;
+      }
+      video {
+        background: #070b0e;
+        aspect-ratio: 16/9;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 25px 0 0;
+        gap: 14px;
+      }
+      .num {
+        font-size: clamp(27px, 4.7vw, 57px);
+        color: var(--amber);
+        display: block;
+        margin-bottom: 7px;
+      }
+      .grid > div {
+        border-left: 1px solid var(--line);
+        padding-left: 16px;
+        color: #c4c9c4;
+        font-size: 14px;
+      }
+      #choose {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      button {
+        color: #e6eeed;
+        background: transparent;
+        border: 1px solid #536167;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'],
+      button:hover {
+        background: #d5dfd9;
+        color: #132122;
+      }
+      #compare {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        aspect-ratio: 8/5;
+        background: #0c141b;
+        --at: 50%;
+        touch-action: pan-y;
+      }
+      #compare img {
+        position: absolute;
+        inset: 0;
+      }
+      #before {
+        clip-path: inset(0 calc(100% - var(--at)) 0 0);
+      }
+      #compare:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--at);
+        width: 2px;
+        background: #ffe8b6;
+        pointer-events: none;
+      }
+      #compare input {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: ew-resize;
+      }
+      #compare:focus-within {
+        outline: 2px solid var(--amber);
+      }
+      #handle {
+        position: absolute;
+        top: 50%;
+        left: var(--at);
+        transform: translate(-50%, -50%);
+        width: 42px;
+        height: 42px;
+        background: #ffe8b6;
+        color: #111;
+        display: grid;
+        place-items: center;
+        border-radius: 100%;
+        font: bold 20px system-ui;
+      }
+      #compare .tag {
+        position: absolute;
+        top: 4%;
+        padding: 6px 10px;
+        background: #0b0f12d9;
+        left: 3%;
+        z-index: 1;
+      }
+      #compare .tag.next {
+        right: 3%;
+        left: auto;
+        color: var(--mint);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 5%;
+        align-items: center;
+      }
+      #map img {
+        max-height: 820px;
+        object-fit: contain;
+      }
+      dt {
+        font-weight: bold;
+        margin: 22px 0 3px;
+        color: var(--amber);
+      }
+      dd {
+        margin: 0;
+        color: #c4cbcc;
+      }
+      footer {
+        padding: 30px 0 50px;
+      }
+      @media (max-width: 750px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          row-gap: 24px;
+        }
+        .two {
+          display: flex;
+          gap: 22px;
+          flex-direction: column;
+        }
+        nav {
+          gap: 12px;
+        }
+        section {
+          padding: 28px 0;
+        }
+        .line {
+          gap: 9px;
+        }
+        #choose button {
+          padding: 8px;
+        }
+        #compare .tag {
+          font-size: 10px;
+        }
+        body {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="mono" href="../?scene=hikaye">SON GECE AMSTERDAM</a>
+      <nav>
+        <a href="#kayit">KOVALAMACA</a><a href="#kareler">ÖNCE / SONRA</a><a href="#map">HARİTA</a
+        ><a href="#test">TESTLER</a>
+      </nav>
+    </header>
+    <main>
+      <section id="kayit">
+        <div class="tag">HİKÂYE &nbsp; / &nbsp; 03 &nbsp; · &nbsp; 02.41</div>
+        <div class="line">
+          <h1>Staalstraat</h1>
+          <a class="action mono" href="../?scene=hikaye">MAHALLEYE GİR &nbsp; ↗</a>
+        </div>
+        <video
+          aria-label="Köprü koşusu, oyuncunun geriye bakan kamerası"
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          poster="kapak.jpg"
+          src="kovalamaca.mp4"
+        ></video>
+        <div class="line">
+          <p>
+            Köprü kaydından başlayan geriye bakış. Koşarken <b>Q</b> tuşunu basılı tut. Karşı kıyıdaki kırmızı
+            kola ulaşınca <b>E</b> ile köprüyü kaldır. Videodaki oyun sesleri kayıttan sonra eşlendi.
+          </p>
+          <a class="mono" href="kovalamaca.mp4">VİDEO &nbsp; ↗</a>
+        </div>
+        <div class="grid">
+          <div><span class="num">23</span>koşucu · 6 görünüm</div>
+          <div><span class="num">4,54–5,97 m</span>en yakın takipçi</div>
+          <div><span class="num">14 / 25</span>aynı anda ölçülen en az farklı koşu karesi</div>
+          <div><span class="num">56,8 sn</span>ilk takipçinin dönüşü</div>
+        </div>
+      </section>
+      <section id="kareler">
+        <small>01 &nbsp; / &nbsp; AYNI KAMERA</small>
+        <h2>Sokağın iki hâli</h2>
+        <div id="choose"></div>
+        <div id="compare">
+          <img id="after" alt="Yeni mahalle" src="sonra3.jpg" />
+          <img id="before" alt="Eski sürüm" src="once3.jpg" />
+          <span class="tag">ÖNCE · 40dcabb</span><span class="tag next">SONRA</span><span id="handle">↔</span>
+          <input aria-label="Önce ve sonra çizgisini taşı" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="line">
+          <a id="old" class="mono" href="once3.jpg">ÖNCE ↗</a><small id="coords"></small
+          ><a id="new" class="mono" href="sonra3.jpg">SONRA ↗</a>
+        </div>
+        <p>
+          Çizgiyi sürükle veya ok tuşlarını kullan. Her çift aynı konum, kamera yönü ve görüş açısıyla 1152 ×
+          720 çözünürlükte çekildi. Eski sürümde yürünemeyen noktalara test kamerasıyla gittik.
+        </p>
+      </section>
+      <section class="two" id="map">
+        <div>
+          <small>02 &nbsp; / &nbsp; KUŞBAKIŞI</small>
+          <h2>Mahallede yolunu bul</h2>
+          <p>
+            Oyunda <b>M</b> ile haritaya bak. Ok bulunduğun yeri, sarı baklava tek görev hedefini gösterir.
+          </p>
+          <dl>
+            <dt>Staalstraat</dt>
+            <dd>
+              Vitrin, eczane, vinç, rıhtım ve köprü. Sokağı terk edersen görev bekler. Geri döndüğünde
+              kaldığın yerden devam edersin.
+            </dd>
+            <dt>İki açık kapı</dt>
+            <dd>Eczane tezgâhında ilk yardım, kafenin içinde mühimmat var. Yaklaşıp E tuşuna bas.</dd>
+            <dt>İki isteğe bağlı olay</dt>
+            <dd>
+              Ara sokaktaki pencereyi dinle. Doğu kıyısında alarmı çalan arabaya yaklaşırsan sürü de sesi
+              duyacak.
+            </dd>
+            <dt>Köprü kalkınca</dt>
+            <dd>
+              Batı ve doğu kıyıları güneydeki Amstel rıhtımında buluşuyor. Kuzeydeki Raamgracht dönüşünde
+              takipçilerle karşılaşabilirsin.
+            </dd>
+          </dl>
+          <a class="mono" href="harita.svg">HARİTAYI TAM BOY AÇ &nbsp; ↗</a>
+        </div>
+        <a href="harita.svg"
+          ><img
+            src="harita.svg"
+            alt="Nieuwmarkt, Zuiderkerk, Raamgracht ve iki ana kanal arasındaki yürünebilir yollar"
+        /></a>
+      </section>
+      <section id="test">
+        <small>03 &nbsp; / &nbsp; DOĞRULAMA</small>
+        <h2>Botun izlediği rota</h2>
+        <dl>
+          <dt>20.760 m² yürüyüş alanı</dt>
+          <dd>
+            Bot, köprü freni kapalıyken bir metrelik 20.760 hücrenin tamamını kesintisiz yürüdü. 3.785 geçiş
+            denemesinde durdu. Her duruşun bir metre yakınında bina sınırı, eşya veya su vardı. Kontrol,
+            sahneyi oluşturan geometrinin yerleşim verisini kullanıyor.
+          </dd>
+          <dt>Görevi bırakıp dönme</dt>
+          <dd>
+            Bot eczane savunmasında batı kıyısına çıktı. Görev ilerlemeden beş saniye bekledi, geri döndü ve
+            bölümün sonuna ulaştı. Eczane, vinç, koşu ve görev sonrası kayıtları yeniden yüklendi.
+          </dd>
+          <dt>37 grup, yedi geliş yolu</dt>
+          <dd>
+            114 görev zombisinin 10’u iki sabit kepenkten çıktı (%8,8). Diğerleri sis, ara sokak, üst pencere,
+            kapı, kanal veya yerdeki bedenlerden geldi. Aynı yol üst üste kullanılmadı. 114’ü de başlangıçta
+            yerleştirildi. Test sırasında sonradan oluşturulan saldırgan ve uyarısız grup sayısı sıfırdı.
+          </dd>
+          <dt>Köprünün iki tarafı</dt>
+          <dd>
+            Koşu testi 60 Hz simülasyonda 173 adım sürdü. Hızlar 4,5–7 m/sn. Biri koşarken, dördü köprü
+            kalkarken suya düştü. Kalan 18 takipçinin tamamı Raamgracht üzerinden dolaştı. İlk takipçi
+            yaklaşık 325 metre yol aldı.
+          </dd>
+          <dt>1890 × 1181 performans testi</dt>
+          <dd>
+            Bu ölçüm bağlantısı bir ısınma turunun ardından 23 koşucuyu dört kez aynı kamerayla çizer. Kayıt
+            dosyana dokunmaz. Bulutta SwiftShader ile ortalama 0,3 FPS ölçüldü. M4 üzerinde 60 FPS henüz doğrulanmadı.
+          </dd>
+        </dl>
+        <div class="line">
+          <a class="action mono" href="../?scene=hikaye&amp;bench=1">BU CİHAZDA ÖLÇ &nbsp; ↗</a
+          ><a class="mono" href="../ara/?scene=hikaye&amp;v=3a4eb76">ARA SÜRÜM ↗</a>
+        </div>
+      </section>
+      <footer><a href="../?scene=hikaye" class="mono">STAALSTRAAT’A GİR &nbsp; ↗</a></footer>
+    </main>
+    <script>
+      const views = [
+        [3, 'Kule', 65, 177],
+        [2, 'Köprü', 52, 184],
+        [4, 'Doğu kıyısı', 76.25, 168],
+        [6, 'Ara sokak', 29.3, 157.5],
+        [0, 'Eczane', 13.8, 180.7],
+        [8, 'Staalstraat', 12.1, 178.3],
+        [1, 'Vinç', 38, 176.8],
+        [5, 'Kafe', 19.3, 172.6],
+      ]
+      const id = (n) => document.getElementById(n)
+      const range = document.querySelector('input')
+      range.oninput = () => id('compare').style.setProperty('--at', range.value + '%')
+      for (const [i, name, x, z] of views) {
+        const b = document.createElement('button')
+        b.textContent = name
+        b.onclick = () => {
+          for (const s of id('choose').children) s.setAttribute('aria-pressed', String(b === s))
+          id('before').src = id('old').href = 'once' + i + '.jpg'
+          id('after').src = id('new').href = 'sonra' + i + '.jpg'
+          id('coords').textContent = 'X ' + x + '   /   Z ' + z + '   ·   68°'
+          range.value = 50
+          range.oninput()
+        }
+        id('choose').appendChild(b)
+      }
+      id('choose').firstChild.click()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1216" />
+    <title>MAHALLE TURU · Son Gece Amsterdam</title>
+    <style>
+      @font-face {
+        font-family: Anton;
+        src: url(../bolum3/anton-latin-400-normal.woff2);
+      }
+      @font-face {
+        font-family: Anton;
+        src: url(../bolum3/anton-latin-ext-400-normal.woff2);
+        unicode-range: U+0100-024F;
+      }
+      :root {
+        color-scheme: dark;
+        --white: #f4efe4;
+        --ink: #0b1216;
+        --gold: #ffbf77;
+        --muted: #a6b0b6;
+        --line: #2c393f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        width: min(1440px, 93%);
+        background: var(--ink);
+        color: var(--white);
+        font:
+          16px/1.45 Arial,
+          sans-serif;
+      }
+      header,
+      nav,
+      .bar,
+      footer,
+      .steps,
+      .controls,
+      figcaption,
+      .actions {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .bar,
+      figcaption {
+        justify-content: space-between;
+      }
+      header {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+        gap: 16px;
+      }
+      .brand {
+        font:
+          20px Anton,
+          Impact,
+          sans-serif;
+        letter-spacing: 0.5px;
+      }
+      i {
+        font: 900 24px/1 Arial;
+        letter-spacing: -1px;
+        color: #ff543c;
+        vertical-align: -2px;
+        margin-right: 8px;
+      }
+      nav,
+      .actions {
+        gap: 20px;
+      }
+      button,
+      a {
+        text-decoration: none;
+        cursor: pointer;
+        color: inherit;
+      }
+      button {
+        border: 1px solid var(--line);
+        background: transparent;
+        padding: 9px 14px;
+      }
+      nav,
+      button,
+      .over,
+      .actions a,
+      small,
+      figcaption a,
+      .tag {
+        font:
+          bold 12px/1.35 'Courier New',
+          monospace;
+        letter-spacing: 0.65px;
+      }
+      .play {
+        color: var(--ink);
+        background: var(--gold);
+        padding: 11px 16px;
+      }
+      .play:hover {
+        background: var(--white);
+        color: var(--ink);
+      }
+      a:hover,
+      button:hover {
+        color: var(--gold);
+      }
+      button:focus-visible,
+      a:focus-visible,
+      .compare:focus-within {
+        outline: 2px solid var(--white);
+        outline-offset: 3px;
+      }
+      .over,
+      .actions a,
+      small {
+        color: var(--gold);
+      }
+      .over {
+        margin: 0 0 8px;
+        letter-spacing: 1.75px;
+      }
+      h1 {
+        font:
+          400 clamp(30px, 4.2vw, 68px)/1.14 Anton,
+          Impact,
+          sans-serif;
+        margin: 0;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+      }
+      .bar {
+        margin: 25px 0 18px;
+        gap: 14px;
+      }
+      .controls {
+        gap: 5px;
+      }
+      .controls [aria-pressed='true'] {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(227px, 21vw, 322px);
+        align-items: start;
+        gap: 26px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      .compare {
+        --split: 38%;
+        aspect-ratio: 8/5;
+        position: relative;
+        cursor: ew-resize;
+        box-shadow: 0 0 0 1px var(--line);
+        background: #121c22;
+        overflow: hidden;
+      }
+      .compare img,
+      .compare input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        user-select: none;
+        pointer-events: none;
+      }
+      .compare input {
+        opacity: 0;
+        pointer-events: auto;
+        cursor: ew-resize;
+        touch-action: pan-y;
+      }
+      #old {
+        clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      }
+      .tag {
+        position: absolute;
+        background: #0b1216cf;
+        padding: 8px 13px;
+        top: 15px;
+        left: 15px;
+      }
+      #newTag {
+        left: auto;
+        right: 15px;
+      }
+      #divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--split);
+        background: var(--white);
+        width: 2px;
+        box-shadow: 0 0 10px #000b;
+      }
+      #divider b {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        top: 50%;
+        left: 50%;
+        width: 40px;
+        height: 40px;
+        transform: translate(-50%, -50%);
+        background: var(--white);
+        color: var(--ink);
+        border-radius: 50%;
+        font: 24px/1 Arial;
+        box-shadow: 0 2px 20px #0008;
+      }
+      figcaption {
+        gap: 18px;
+        margin-top: 12px;
+      }
+      figcaption p {
+        margin: 0;
+        color: #d4d7d4;
+        font-size: 15px;
+      }
+      .actions {
+        white-space: nowrap;
+        gap: 14px;
+      }
+      .steps {
+        gap: 7px;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 11px;
+      }
+      .steps button {
+        font: 20px/1 Arial;
+        padding: 6px 12px;
+      }
+      .steps small {
+        margin-right: auto;
+        letter-spacing: 1.5px;
+      }
+      #rail {
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        scrollbar-color: #55636a transparent;
+        scrollbar-width: thin;
+        padding-right: 6px;
+        margin-top: 9px;
+        max-height: calc((min(93vw, 1440px) - clamp(227px, 21vw, 322px) - 26px) * 0.625 - 56px);
+      }
+      #rail a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px;
+        border-left: 3px solid transparent;
+        color: #c1cbd0;
+        font-size: 14px;
+      }
+      #rail span {
+        overflow-wrap: anywhere;
+      }
+      #rail a[aria-current='true'] {
+        border-color: #ff543c;
+        background: #1a262d;
+        color: var(--white);
+      }
+      #rail a:hover {
+        background: #1b2832;
+      }
+      #rail a:focus-visible {
+        outline-offset: -3px;
+      }
+      #rail img {
+        width: 37%;
+        aspect-ratio: 8/5;
+        background: #162127;
+        object-fit: cover;
+      }
+      #rail small {
+        display: block;
+        font-size: 10px;
+        margin-bottom: 3px;
+      }
+      footer {
+        margin: 26px auto 35px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        gap: 14px;
+        font-size: 14px;
+      }
+      footer a {
+        color: var(--gold);
+        white-space: nowrap;
+      }
+      @media (max-width: 940px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 22px;
+        }
+        #rail {
+          flex-direction: row;
+          gap: 8px;
+          padding: 0 0 8px;
+          max-height: none;
+        }
+        #rail a {
+          flex-direction: column;
+          align-items: start;
+          width: 165px;
+          font-size: 13px;
+          flex-shrink: 0;
+          gap: 7px;
+          padding: 6px;
+          border-left: 0;
+          border-top: 2px solid transparent;
+        }
+        #rail img {
+          width: 100%;
+        }
+        #rail small {
+          display: inline;
+          margin-right: 7px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 670px) {
+        .bar {
+          align-items: flex-start;
+          flex-direction: column;
+          margin: 18px auto 13px;
+        }
+        nav {
+          gap: 12px;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        i {
+          font-size: 17px;
+          margin-right: 4px;
+        }
+        header {
+          gap: 6px;
+          padding: 13px 0;
+        }
+        .play {
+          padding: 9px;
+        }
+        h1 {
+          font-size: clamp(28px, 8.3vw, 49px);
+        }
+        button {
+          padding: 8px 11px;
+        }
+        figcaption {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 9px;
+        }
+        .tag {
+          font-size: 10px;
+          padding: 4px 8px;
+          top: 8px;
+          left: 8px;
+        }
+        #newTag {
+          right: 8px;
+        }
+        #divider b {
+          width: 31px;
+          height: 31px;
+          font-size: 18px;
+        }
+        figcaption p {
+          font-size: 14px;
+        }
+        nav {
+          font-size: 11px;
+        }
+        .over {
+          font-size: 10px;
+        }
+      }
+      @media (max-width: 370px) {
+        .brand i {
+          display: none;
+        }
+        nav {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../?scene=hikaye"><i aria-hidden="true">×××</i> SON GECE AMSTERDAM</a>
+      <nav>
+        <a href="../?scene=hikaye&amp;bench=mahalle">FPS ÖLÇ</a
+        ><a class="play" href="../?scene=hikaye">OYNA ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="bar">
+        <div>
+          <p class="over">03 &nbsp; / &nbsp; MAHALLE TURU &nbsp; · &nbsp; <span id="counter"></span></p>
+          <h1 id="title" aria-live="polite"></h1>
+        </div>
+        <div class="controls">
+          <button id="fullOld">ÖNCE</button><button id="both">KARŞILAŞTIR</button
+          ><button id="fullNew">SONRA</button>
+        </div>
+      </div>
+      <div class="layout">
+        <figure>
+          <div class="compare">
+            <img id="new" alt="" fetchpriority="high" /><img id="old" alt="" fetchpriority="high" />
+            <span class="tag" id="oldTag">ÖNCE</span><span class="tag" id="newTag">SONRA</span>
+            <div id="divider"><b aria-hidden="true">↔</b></div>
+            <input aria-label="Önce ve sonra ayracını taşı" type="range" min="0" max="100" value="38" />
+          </div>
+          <figcaption>
+            <p id="desc"></p>
+            <div class="actions"><a id="rawOld">Önce ↗</a><a id="rawNew">Sonra ↗</a></div>
+          </figcaption>
+        </figure>
+        <aside>
+          <div class="steps">
+            <small>ÇEKİM NOKTALARI</small><button aria-label="Önceki kare" id="prev">←</button
+            ><button aria-label="Sonraki kare" id="next">→</button>
+          </div>
+          <div id="rail"></div>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <span
+        >İki sürümde de aynı noktadan, aynı bakış açısıyla çekilmiş oyun içi kareler. Önceki sürüm barikat ve
+        tekne için 52ad4e1, kalan açılarda c0dbfe2.</span
+      ><a href="../CREDITS.md">Modeller ve lisanslar ↗</a>
+    </footer>
+    <script>
+      const shots = [
+        [
+          'barikat',
+          'Raamgracht',
+          0,
+          'Beton kıyıda bir polis barikatı devrilmiş. Bisikletlerin ilerisinde iki bariyerin arasında geçiş var.',
+        ],
+        [
+          'tekne',
+          'Güney kıyısı',
+          1,
+          'Groenburgwal’da bir sandal kıç tarafından su almış. Baş tarafı hâlâ kıyıya bağlı.',
+        ],
+        [
+          'kloveniersburgwal',
+          'Kloveniersburgwal',
+          2,
+          'Doğu kıyısında yüzen evler, karaağaçlar ve park edilmiş otomobiller.',
+        ],
+        ['bati', 'Batı kıyısı', 3, 'Polis otomobilinin karşı kıyısında yüzen evler sıralanıyor.'],
+        [
+          'kopru',
+          'Staalmeestersbrug',
+          4,
+          'Köprünün doğu ucundan karşıdaki dükkânlara ve rıhtım fenerlerine bakış.',
+        ],
+        ['amstel', 'Amstel', 5, 'Güney geçidinden Groenburgwal’a ve kuleye bakış.'],
+        ['guney', 'Güney dükkânları', 6, 'Sokağın iki yanındaki vitrinler ve boyalı doğramalar.'],
+        [
+          'verversstraat',
+          'Verversstraat',
+          7,
+          'Açık kapılı otomobilin ilerisinde doğu sokağının vitrinleri görünüyor.',
+        ],
+        ['zuiderkerk', 'Zuiderkerk', 8, 'Kanal köprüsünden çan katına bakış.'],
+        ['kapi', 'Kilise kapısı', 9, 'Taş kemerler, meşe kapı ve kurşun çıtalı pencereler.'],
+        ['de-waag', 'De Waag', 10, 'Nieuwmarkt’ın ortasında kemerli geçit ve saat kulesi.'],
+        ['meydan', 'Nieuwmarkt', 11, 'Batıdan bakıldığında meydanı çevreleyen çatılar ve cepheler.'],
+        ['giris', 'Batı köprüsü', 12, 'Demir parmaklıkların arasından Staalstraat girişine bakış.'],
+        ['vinc', 'Staalstraat', 13, 'Vinç başından eczaneye doğru sıralanan dükkânlar.'],
+      ]
+      const $ = (id) => document.getElementById(id)
+      const pad = (n) => String(n).padStart(2, '0')
+      const input = document.querySelector('input'),
+        rail = $('rail')
+      let index = 0
+      function split(value) {
+        input.value = value
+        input.parentNode.style.setProperty('--split', value + '%')
+        $('divider').hidden = value === 0 || value === 100
+        $('oldTag').hidden = value < 20
+        $('newTag').hidden = value > 80
+        input.setAttribute('aria-valuetext', 'Önce yüzde ' + value + ', sonra yüzde ' + (100 - value))
+        for (const [id, n] of [
+          ['fullOld', 100],
+          ['fullNew', 0],
+          ['both', -1],
+        ])
+          $(id).setAttribute('aria-pressed', String(n < 0 ? value > 0 && value < 100 : value === n))
+      }
+      input.oninput = () => split(+input.value)
+      $('fullOld').onclick = () => split(100)
+      $('fullNew').onclick = () => split(0)
+      $('both').onclick = () => split(50)
+      shots.forEach(([key, name, i], number) => {
+        const anchor = document.createElement('a')
+        anchor.href = '#' + key
+        anchor.innerHTML =
+          '<img loading="lazy" alt="" src="sonra' +
+          i +
+          '.jpg"><span><small>' +
+          pad(number + 1) +
+          '</small>' +
+          name +
+          '</span>'
+        rail.append(anchor)
+      })
+      function show() {
+        index = Math.max(
+          0,
+          shots.findIndex(([key]) => key === location.hash.slice(1)),
+        )
+        const [, name, i, desc] = shots[index]
+        $('title').lang = 'tr'
+        $('title').textContent = name
+        $('desc').textContent = desc
+        $('counter').textContent = pad(index + 1) + ' / ' + shots.length
+        $('old').src = $('rawOld').href = 'once' + i + '.jpg'
+        $('new').src = $('rawNew').href = 'sonra' + i + '.jpg'
+        $('old').alt = name + ' · önce'
+        $('new').alt = name + ' · sonra'
+        Array.from(rail.children).forEach((a, i) => a.setAttribute('aria-current', String(i === index)))
+        const row = rail.children[index]
+        const rect = row.getBoundingClientRect(),
+          box = rail.getBoundingClientRect()
+        if (rect.top < box.top || rect.bottom > box.bottom) rail.scrollTop += rect.top - box.top
+        if (rect.left < box.left || rect.right > box.right) rail.scrollLeft += rect.left - box.left
+      }
+      const move = (d) => (location.hash = shots[(index + d + shots.length) % shots.length][0])
+      $('prev').onclick = () => move(-1)
+      $('next').onclick = () => move(1)
+      addEventListener('hashchange', show)
+      split(38)
+      show()
+    </script>
+  </body>
+</html>

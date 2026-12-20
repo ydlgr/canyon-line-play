@@ -2,6 +2,13 @@
 
 Oyunda kullanılan varlıklar ve dönüştürme bilgileri aşağıda. Aksi belirtilmedikçe dosya adları yayımlanan oyunun `dilim/` dizinine göre verildi. Kaynak arşivler ve ham FBX dosyaları dağıtıma dahil edilmedi.
 
+## Staalstraat düzeltmeleri
+
+- `kade/houses.glb`, `kade/quay.glb` ve `kade/stores.glb` için yeni kemer, kapı, basamak, korkuluk ve sıva geometrisi, boyalı ahşap ile sıva renk dokuları, saç şeritleri, namlu ve fişek modelleri projeye özel üretildi. Bu yeni özgün katkılar [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Önceden kullanılan modellerin kendi lisansları aşağıda.
+- `kade/motors.glb` içindeki üç CC BY araçtan yarış kanatları çıkarıldı. Tamponlar, tekerlekler ve çamurluklar günlük kullanıma uygun hâle getirildi. Mercedes’in bagaj kapağı tamamlandı. Araçların sanatçıları, kaynak bağlantıları ve lisansları aşağıdaki tabloda.
+- `kade/waterfront.glb` içindeki su alan tekne, kürek, polis barikatları, trafik konileri ve boyalı vitrin ayrıntıları bu proje için üretildi. Bu özgün modeller [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- `temas-kareler/`, `kose-kareler/` ve `tur-kareler/` içindeki görseller, aynı oyun kameralarından alınmış karşılaştırmalı ekran görüntüleri. Telsiz cızırtısı Web Audio ile üretildi.
+
 ## Mahalle turu
 
 Staalstraat hikâye haritası, aşağıdaki rıhtım ve eczane modellerini bütün sokaklarda kullanır. Bu turda eklenen iki dosyanın özgün geometrileri [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Modeller oyun haritasının ölçülerine göre tasarlandı. Tuğla, taş, boyalı ahşap ve metal yüzeylerde aşağıda listelenen ambientCG dokuları kullanılır.
@@ -116,7 +123,7 @@ Sekiz ölçülük özgün döngü ve öldürme vurgusu Web Audio ile sentezlenir
 
 ## Hikâye · Staalstraat
 
-Bölüm 3, yukarıdaki Staalstraat ve his odası varlıklarını kullanır. Kıyılar, açılır köprü, vinç ve sahneye özel mimari Three.js ile oluşturuldu. Oyun Türkçe altyazı gösterir. Türkçe ses bulunan tarayıcılarda Web Speech API kullanılır.
+Bölüm 3, yukarıdaki Staalstraat ve his odası varlıklarını kullanır. Kıyılar, açılır köprü, vinç ve sahneye özel mimari Three.js ile oluşturuldu. Konuşmalar kısa telsiz cızırtısıyla başlayan Türkçe altyazılarla aktarılır.
 
 `bolum3/once*.jpg` ve `sonra*.jpg` oyun içi çekimlerdir. `acilis.mp4` ile `final.mp4` için oyun içi görüntüler ve yukarıda listelenen CC0 efektler kullanıldı. `plan0.jpg` ile `plan3.jpg` arasındaki dört konsept kare bu proje için OpenAI görsel üretimiyle hazırlandı. Bu kareler oyundaki grafiklerin performansını veya görünümünü temsil etmez. Rapor sayfasındaki Anton yazı tipi SIL OFL 1.1 ile dağıtılır.
 

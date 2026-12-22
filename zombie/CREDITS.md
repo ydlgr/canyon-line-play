@@ -1,6 +1,20 @@
-# Last Night in Amsterdam · Staalstraat
+# Last Night in Amsterdam · Chapters 01–05
 
 This list covers the assets used in the game and how they were adapted. Unless otherwise noted, paths are relative to the published game’s `dilim/` folder. Source archives and raw FBX files are excluded from the build.
+
+The battery case, first-aid case, flower buckets, candles, paper boats, organ controls, clock counterweights, flares and distant crowd below the belfry are original procedural models. The organ notes are synthesized with Web Audio.
+
+## The Bell Tower · Zuiderkerk / Last Night · De Waag
+
+The church interior, stained glass, organ, clock, bronze bell, rescue helicopter and landing markers are original procedural geometry and artwork. The helicopter sound is synthesized with Web Audio. Both chapters reuse the city, character rigs, animation clips, ambientCG materials, sound recordings and weapon models credited below. No new third-party assets were added for these chapters.
+
+## The First Hour · Nieuwmarkt
+
+The market barrier, shelter entrance, fish cart, crowbar prop and radio are original procedural models. The emergency signal is synthesized with Web Audio. The market sequence reuses the vehicles, barricade, character rigs, textures and animations credited below.
+
+## The Canal · Kloveniersburgwal
+
+The ambulance, police launch, shotgun pickup, gangplank, gulls, roof walkways, cabin fittings and mooring lines are original procedural models. Deck resonance and gull calls use Web Audio synthesis. The crossing reuses the houseboats, materials, character rigs, animations, bell and footstep recordings credited below.
 
 ## Escape along Groenburgwal
 

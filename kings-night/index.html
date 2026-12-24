@@ -48,18 +48,39 @@ let got=0,failed=false;
 function show(){
   fill.style.transform='scaleX('+Math.min(1,got/total)+')';
   note.textContent='Loading   '+mb(got)+' / '+mb(total)+' MB';
-  if(got>=total){note.textContent='Lighting the streets. The first time can take up to a minute.';bar.classList.add('busy');}
+  bar.classList.toggle('busy',got>=total);
+  if(got>=total){note.textContent='Lighting the streets. The first time can take up to a minute.';}
 }
 function stop(text){failed=true;bar.style.display='none';note.textContent=text;}
 const plain=window.fetch.bind(window);
+/* Each piece is read to its end on its own, three at a time. One that breaks off or
+   goes quiet for 20 seconds is asked for again. */
+async function read(name){
+  const quit=new AbortController();let mine=0,timer;
+  const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>quit.abort(),20000);};
+  try{
+    alive();
+    const r=await plain(name,{signal:quit.signal});
+    if(!r.ok)throw new Error(name+' '+r.status);
+    const from=r.body.getReader(),chunks=[];
+    for(;;){
+      const {done,value}=await from.read();
+      if(done)return chunks;
+      alive();chunks.push(value);mine+=value.length;got+=value.length;show();
+    }
+  }catch(e){got-=mine;show();throw e;}
+  finally{clearTimeout(timer);}
+}
+let busy=0;const queue=[];
 async function piece(name){
-  for(let n=0;;n++){
-    try{
-      const r=await plain(name);
-      if(!r.ok)throw new Error(name+' '+r.status);
-      return r;
-    }catch(e){if(n>2)throw e;await new Promise(w=>setTimeout(w,800*(n+1)));}
-  }
+  if(busy>=3)await new Promise(go=>queue.push(go));
+  busy++;
+  try{
+    for(let n=0;;n++){
+      try{return await read(name);}
+      catch(e){if(n>=5)throw e;await new Promise(w=>setTimeout(w,1000*(n+1)));}
+    }
+  }finally{busy--;const next=queue.shift();if(next)next();}
 }
 window.fetch=function(what,options){
   const file=PACKED[String(what&&what.url||what).split('?')[0].split('/').pop()];
@@ -69,13 +90,7 @@ window.fetch=function(what,options){
   const joined=new TransformStream(),out=joined.writable.getWriter();
   (async()=>{
     for(const p of coming){
-      const from=(await p).body.getReader();
-      for(;;){
-        const {done,value}=await from.read();
-        if(done)break;
-        await out.write(value);
-        got+=value.length;show();
-      }
+      for(const chunk of await p)await out.write(chunk);
     }
     await out.close();
   })().catch(e=>{out.abort(e);stop('The download stopped. Reload the page to try again.');});

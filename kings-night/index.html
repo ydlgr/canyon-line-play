@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>King’s Night — Last Night in Amsterdam</title>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+@font-face{font-family:Anton;src:url(Anton.ttf);font-display:block}
+html,body{margin:0;height:100%;background:#081118;color:#fff3db;overflow:hidden;touch-action:none}
+#canvas{display:block;outline:none;position:fixed;inset:0}
+#cover{position:fixed;inset:0;background:#081118;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;transition:opacity .6s;padding:0 24px}
+#cover.gone{opacity:0;pointer-events:none}
+.place{color:#ff593d;letter-spacing:.32em;font-size:13px}
+h1{font:400 clamp(52px,10vw,104px)/1.05 Anton,Impact,sans-serif;margin:.14em 0 .3em}
+.bar{width:min(474px,80vw);height:3px;background:#30414a;overflow:hidden}
+.bar i{display:block;height:100%;background:#ff593d;transform-origin:0 0;transform:scaleX(0)}
+.bar.busy i{animation:run 1.5s linear infinite;will-change:transform}
+@keyframes run{from{transform:translateX(-40%) scaleX(.4)}to{transform:translateX(100%) scaleX(.4)}}
+#note{color:#8fa3ac;min-height:1.6em;margin:1em 0 0}
+#keys{color:#cdbf9f;font-size:14px;margin:2.4em 0 0}
+button{font:inherit;color:#081118;background:#ff593d;border:0;padding:.7em 1.6em;margin-top:1.2em;cursor:pointer}
+a{color:#8fa3ac;position:fixed;right:24px;bottom:18px;font-size:12px}
+@media (prefers-reduced-motion:reduce){.bar.busy i{animation:none;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<div id="cover">
+  <div class="place">LAST NIGHT IN AMSTERDAM</div>
+  <h1>KING’S NIGHT</h1>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <p id="note" role="status">Loading</p>
+  <p id="keys">Keyboard and mouse. Headphones on.<br>Chrome or Edge runs it best.</p>
+  <a href="credits/" target="_blank" rel="noopener">Credits</a>
+</div>
+<script>
+/* The two large files arrive compressed and in pieces. This puts them back together
+   while they download, so the engine sees them as the files it asks for. */
+const PACKED={"index.pck": {"parts": ["pck-416e9d8dde61.bin", "pck-1acddb98ed18.bin", "pck-c45f1b630e65.bin", "pck-dd5e654756ca.bin", "pck-ed3f646fcfc1.bin", "pck-d564bb827a6f.bin"], "size": 124375270, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
+const note=document.getElementById('note'),bar=document.getElementById('bar'),fill=document.getElementById('fill'),cover=document.getElementById('cover');
+const total=Object.values(PACKED).reduce((n,f)=>n+f.size,0);
+const mb=n=>Math.round(n/1e6);
+let got=0,failed=false;
+function show(){
+  fill.style.transform='scaleX('+Math.min(1,got/total)+')';
+  note.textContent='Loading   '+mb(got)+' / '+mb(total)+' MB';
+  if(got>=total){note.textContent='Lighting the streets. The first time can take up to a minute.';bar.classList.add('busy');}
+}
+function stop(text){failed=true;bar.style.display='none';note.textContent=text;}
+const plain=window.fetch.bind(window);
+async function piece(name){
+  for(let n=0;;n++){
+    try{
+      const r=await plain(name);
+      if(!r.ok)throw new Error(name+' '+r.status);
+      return r;
+    }catch(e){if(n>2)throw e;await new Promise(w=>setTimeout(w,800*(n+1)));}
+  }
+}
+window.fetch=function(what,options){
+  const file=PACKED[String(what&&what.url||what).split('?')[0].split('/').pop()];
+  if(!file)return plain(what,options);
+  const coming=file.parts.map(piece);
+  coming.forEach(p=>p.catch(()=>{}));
+  const joined=new TransformStream(),out=joined.writable.getWriter();
+  (async()=>{
+    for(const p of coming){
+      const from=(await p).body.getReader();
+      for(;;){
+        const {done,value}=await from.read();
+        if(done)break;
+        await out.write(value);
+        got+=value.length;show();
+      }
+    }
+    await out.close();
+  })().catch(e=>{out.abort(e);stop('The download stopped. Reload the page to try again.');});
+  return Promise.resolve(new Response(joined.readable.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':file.type}}));
+};
+window.gameReady=function(){document.title='King’s Night — Last Night in Amsterdam';cover.classList.add('gone');setTimeout(()=>cover.remove(),700);document.getElementById('canvas').focus();};
+</script>
+<script src="index.js"></script>
+<script>
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":158433680,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+function begin(){
+  const missing=Engine.getMissingFeatures({threads:false});
+  if(missing.length||!window.DecompressionStream){stop('This browser is too old for the game. Try the latest Chrome or Edge.');return;}
+  show();
+  new Engine(CONFIG).startGame().catch(e=>{console.error(e);if(!failed)stop('The game could not start here. Try Chrome or Edge on a computer.');});
+}
+if(matchMedia('(pointer: coarse)').matches){
+  note.textContent='This one is made for a computer. A phone may not manage it.';
+  bar.style.display='none';
+  const b=document.createElement('button');b.textContent='Try anyway';
+  b.onclick=()=>{b.remove();bar.style.display='';begin();};
+  note.after(b);
+}else begin();
+</script>
+</body>
+</html>
+

@@ -40,7 +40,7 @@ a{color:#8fa3ac;position:fixed;right:24px;bottom:18px;font-size:12px}
 <script>
 /* The two large files arrive compressed and in pieces. This puts them back together
    while they download, so the engine sees them as the files it asks for. */
-const PACKED={"index.pck": {"parts": ["pck-310b489a9316.bin", "pck-1acddb98ed18.bin", "pck-c45f1b630e65.bin", "pck-dd5e654756ca.bin", "pck-ed3f646fcfc1.bin", "pck-8ec5e8edc1c2.bin"], "size": 124375361, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
+const PACKED={"index.pck": {"parts": ["pck-d5adca382fd5.bin", "pck-2a98763d7576.bin", "pck-85103f133ed1.bin", "pck-63d896e6a929.bin", "pck-07da2087b183.bin"], "size": 109158984, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
 const note=document.getElementById('note'),bar=document.getElementById('bar'),fill=document.getElementById('fill'),cover=document.getElementById('cover');
 const total=Object.values(PACKED).reduce((n,f)=>n+f.size,0);
 const mb=n=>Math.round(n/1e6);
@@ -96,11 +96,19 @@ window.fetch=function(what,options){
   })().catch(e=>{out.abort(e);stop('The download stopped. Reload the page to try again.');});
   return Promise.resolve(new Response(joined.readable.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':file.type}}));
 };
+// After every picture the engine asks the graphics chip whether its SCISSOR_TEST is on, and
+// the whole game waits for the answer. That took half of each frame. The page knows.
+if(window.WebGL2RenderingContext){
+  const gl=WebGL2RenderingContext.prototype,SCISSOR=0xC11,ask=gl.getParameter,on=gl.enable,off=gl.disable,cut=new WeakSet();
+  gl.enable=function(what){if(what===SCISSOR)cut.add(this);return on.call(this,what);};
+  gl.disable=function(what){if(what===SCISSOR)cut.delete(this);return off.call(this,what);};
+  gl.getParameter=function(what){return what===SCISSOR?cut.has(this):ask.call(this,what);};
+}
 window.gameReady=function(){document.title='King’s Night — Last Night in Amsterdam';cover.classList.add('gone');setTimeout(()=>cover.remove(),700);document.getElementById('canvas').focus();};
 </script>
 <script src="index.js"></script>
 <script>
-const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":158433840,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":148187060,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 function begin(){
   const missing=Engine.getMissingFeatures({threads:false});
   if(missing.length||!window.DecompressionStream){stop('This browser is too old for the game. Try the latest Chrome or Edge.');return;}

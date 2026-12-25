@@ -40,7 +40,7 @@ a{color:#8fa3ac;position:fixed;right:24px;bottom:18px;font-size:12px}
 <script>
 /* The two large files arrive compressed and in pieces. This puts them back together
    while they download, so the engine sees them as the files it asks for. */
-const PACKED={"index.pck": {"parts": ["pck-f1f48cd48f9d.bin", "pck-94a7cf9a7a86.bin", "pck-21e78582ec97.bin", "pck-9a601e92179d.bin", "pck-ae5c5e96c71c.bin"], "size": 113036645, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
+const PACKED={"index.pck": {"parts": ["pck-312dce64891c.bin", "pck-02b9387b10de.bin", "pck-b2e3430d0efe.bin", "pck-eebf2b37bb08.bin", "pck-74815a62887e.bin"], "size": 110812992, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
 const note=document.getElementById('note'),bar=document.getElementById('bar'),fill=document.getElementById('fill'),cover=document.getElementById('cover');
 const total=Object.values(PACKED).reduce((n,f)=>n+f.size,0);
 const mb=n=>Math.round(n/1e6);
@@ -108,7 +108,7 @@ window.gameReady=function(){document.title='King’s Night — Last Night in Ams
 </script>
 <script src="index.js"></script>
 <script>
-const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":150552772,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":150575988,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 function begin(){
   const missing=Engine.getMissingFeatures({threads:false});
   if(missing.length||!window.DecompressionStream){stop('This browser is too old for the game. Try the latest Chrome or Edge.');return;}

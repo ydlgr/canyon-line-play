@@ -19,22 +19,25 @@
 *{box-sizing:border-box}
 body{margin:0;color:#f3f9ff;background:#0b1c2d;font:16px/1.45 system-ui,sans-serif;overflow:hidden;touch-action:none}
 canvas{display:block;outline:none}
-main{position:fixed;inset:0;display:grid;align-content:center;padding:5vh 8vw;
-background:linear-gradient(90deg,rgba(6,19,32,.98),rgba(6,19,32,.68) 34%,rgba(6,19,32,0) 65%),url("dusk.webp") 80% 42%/cover}
-header{display:flex;align-items:center;gap:.32em;font-size:clamp(28px,5.6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
+main{--art:url("dusk.webp");position:fixed;inset:0;display:grid;align-content:center;padding:5vh 6.2vw 16vh;
+background:linear-gradient(90deg,rgba(6,19,32,.98),rgba(6,19,32,.68) 34%,rgba(6,19,32,0) 65%),var(--art) 39% 38%/cover}
+header{display:flex;align-items:center;gap:.32em;font-size:clamp(24px,4.52vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
 header img{width:1.55em;border-radius:22%}
 header span{color:#ffbc4c}
-section{width:min(410px,84vw);margin-top:clamp(18px,6vh,60px)}
-label{display:flex;justify-content:space-between;font-size:clamp(15px,2.1vw,18px);font-weight:600;gap:12px}
+section{width:min(560px,38vw);margin-top:clamp(18px,6vh,60px)}
+label{display:flex;justify-content:space-between;font-size:clamp(14px,2.1vw,18px);font-weight:600;gap:12px}
 output{color:#ffbc4c;font-variant-numeric:tabular-nums}
 progress{display:block;width:100%;height:6px;border:0;border-radius:4px;overflow:hidden;background:#44596c;margin:12px 0}
 progress::-webkit-progress-bar{background:#44596c}
 progress::-webkit-progress-value{background:#ffbc4c}
 progress::-moz-progress-bar{background:#ffbc4c}
-small{display:block;font-size:14px;color:#d4e4f0;min-height:3em}
+small{display:block;font-size:clamp(13px,1.8vw,16px);color:#d4e4f0;min-height:3em}
 #notice{max-width:34rem;overflow-wrap:anywhere;max-height:42vh;overflow:auto;touch-action:pan-y}
-@media (orientation:portrait){main{background-image:linear-gradient(0deg,#071929 9%,rgba(7,25,41,.85) 47%,rgba(7,25,41,.12)),url("dusk.webp");background-position:72% center;align-content:end;padding-bottom:13vh}
-header{font-size:8.7vw}}
+@media (orientation:portrait){
+  main{background:linear-gradient(180deg,rgba(7,25,41,0) min(31vh,66vw),#071929 min(57vh,122vw)),var(--art) 79% top/auto min(57vh,122vw) no-repeat #071929;align-content:end;padding-bottom:13vh}
+  header{font-size:8.7vw}
+  section{width:100%}
+}
 </style>
 </head>
 <body>

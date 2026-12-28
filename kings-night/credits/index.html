@@ -15,6 +15,9 @@ For this local adaptation the scene was assembled from the original district lay
 Godot&#x27;s notice is included in Godot.txt. The font and third-party notices accompanying the original project are kept here. Model animations are embedded in the game and project for their intended use. No separate animation pack or new license for individual assets is provided.
 
 Shot sounds: built by tools/gunshots.mjs from recordings of The Free Firearm Sound Library by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney (CC0 1.0, https://github.com/buddingmonkey/FreeFirearmsSFXLibrary). pistol_shot: Smith &amp; Wesson 642, V_27P.wav and V_22P.wav. pump_shot: Charles Daly 12 gauge, H_21P.wav and H_16P.wav. rifle_shot: AK-47, C_28P.wav and C_31P.wav. Each joins a close and a distant recording, with the low end raised and the peaks pressed; no synthetic sound is mixed in. pump_back and pump_forward are pump1.mp3 and pump12.mp3, unchanged.
+
+English dialogue of The Last Train
+The lines of this side story, in sound/dialogue, were voiced offline using hexgrad&#x27;s Kokoro-82M v1.0 (Apache 2.0, https://huggingface.co/hexgrad/Kokoro-82M) via kokoro-onnx and its v1.0 voice data (https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). The project uses custom voice blends, pronunciation adjustments and scene-specific sound processing. See tools/dialogue.py for the rendering process. Only the resulting Ogg audio is used by the game. The voices of King&#x27;s Night, in sound/voice, are described in Voices-15.txt. Neither the speech model nor the synthesis engine is bundled.
 </pre><h2>Bakfiets.txt</h2><pre>Staalstraat · Opening ride
 
 The bicycle, wood shader, animation constraints, cycle bell and rolling sounds come from the Bakfiets Godot prototype for this project. The civilian meshes use additional finger weights while riding. Existing model, material, animation, audio and font credits are preserved in this folder.
@@ -2375,11 +2378,28 @@ Chapter 3 uses the Staalstraat and Survival assets listed above. The quays, draw
 
 - The two additional adults in `dilim/buren.glb` are adapted from the [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9) Male Adult 01 and Female Adult 01 models. © 2020 Microsoft, [MIT](https://github.com/ydlgr/zombie-amsterdam/blob/main/public/licenses/rocketbox.txt). Rig, weights and textures were modified.
 - Distant character geometry was simplified using [meshoptimizer](https://github.com/zeux/meshoptimizer). © Arseny Kapoulkine, MIT. See `licenses/meshoptimizer.txt` for the license.
+</pre><h2>Town-15.txt</h2><pre>Reguliersgracht, Leidseplein, Vondelpark, Rijksmuseum, red light district, Old Church and what line 14 passes (0.15)
+
+The models and plans in art/town were made for this game by the scripts in tools/town, from two open sources about the real Amsterdam:
+
+- Buildings and roofs: 3D BAG, (c) 3DBAG by tudelft3d and 3DGI, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://3dbag.nl. Changed: cut to the pieces the game needs, moved, given walls, windows, doors, shops, gables and colours that are made up, a few buildings left out or replaced.
+- Streets, water, bridges, trees, posts and rails: Basisregistratie Grootschalige Topografie (BGT), Kadaster / PDOK, CC0 1.0.
+
+The names on the shops are made up. The surfaces are those of art/transit_colour.png and art/transit_relief.png, see Transit-14.txt.
 </pre><h2>Transit-14.txt</h2><pre>Tram, Dam, Centraal Station, platform, trains, signal room, bridge and metro (0.14)
 
 The models in art/Transit.glb were made for this game by the scripts in tools/transit. No outside models are used in it.
 
 The surfaces in art/transit_colour.png and art/transit_relief.png were drawn by tools/transit/textures.py and sheets.py, partly on top of these photographed materials from Poly Haven (https://polyhaven.com), all CC0 1.0: red_brick_03, gravel_stones, concrete_pavers_02, gravel_floor, brushed_concrete, wood_table_worn, sandstone_blocks_08, green_metal_rust, roof_slates_02, grey_plaster_02, dark_wooden_planks. They were resized, recoloured and evened out.
+</pre><h2>Voices-15.txt</h2><pre>The voices (0.15)
+
+Every recording in sound/voice is synthetic. Nobody was recorded and no real voice was copied. tools/voices/cast.py mixes a voice for each character with Kokoro-82M, and Chatterbox Turbo acts the lines with it. Whisper only checked whether the words came out right.
+
+- Kokoro-82M by hexgrad, Apache License 2.0, https://huggingface.co/hexgrad/Kokoro-82M
+- Chatterbox Turbo by Resemble AI, MIT License, https://github.com/resemble-ai/chatterbox
+- faster-whisper by SYSTRAN, MIT License, https://github.com/SYSTRAN/faster-whisper (tool only)
+
+The music on the organ of the Old Church is by Johann Sebastian Bach and is in the public domain. tools/organ.py plays it.
 </pre><h2>anton.txt</h2><pre>Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

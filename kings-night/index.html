@@ -40,7 +40,7 @@ a{color:#8fa3ac;position:fixed;right:24px;bottom:18px;font-size:12px}
 <script>
 /* The two large files arrive compressed and in pieces. This puts them back together
    while they download, so the engine sees them as the files it asks for. */
-const PACKED={"index.pck": {"parts": ["pck-b73091ecf80f.bin", "pck-e11e725c712b.bin", "pck-d5d310319071.bin", "pck-3755dc7ed137.bin", "pck-3f3ce992fada.bin", "pck-029d078538ff.bin"], "size": 142251831, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
+const PACKED={"index.pck": {"parts": ["pck-f2c8614c9384.bin", "pck-0282ce270d43.bin", "pck-bb7d992e5bd6.bin", "pck-8f62ecfbf4d7.bin", "pck-a3395f7abcd6.bin", "pck-2d1ba87017b8.bin", "pck-ee6268c52479.bin", "pck-1379ef151fdf.bin", "pck-9c6343571410.bin"], "size": 203453975, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
 const note=document.getElementById('note'),bar=document.getElementById('bar'),fill=document.getElementById('fill'),cover=document.getElementById('cover');
 const total=Object.values(PACKED).reduce((n,f)=>n+f.size,0);
 const mb=n=>Math.round(n/1e6);
@@ -108,7 +108,7 @@ window.gameReady=function(){document.title='King’s Night — Last Night in Ams
 </script>
 <script src="index.js"></script>
 <script>
-const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":188758496,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":254451020,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 function begin(){
   const missing=Engine.getMissingFeatures({threads:false});
   if(missing.length||!window.DecompressionStream){stop('This browser is too old for the game. Try the latest Chrome or Edge.');return;}

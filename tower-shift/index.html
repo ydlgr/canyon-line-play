@@ -8,8 +8,8 @@
 <meta name="description" content="Run the tower at eight airports. Sequence arrivals, clear departures and handle emergencies in Tower Shift. Play in your browser.">
 <meta property="og:title" content="Tower Shift · Air Traffic Control">
 <meta property="og:description" content="One minute to touchdown. Would you clear the next takeoff?">
-<meta property="og:image" content="https://ydlgr.github.io/canyon-line-play/tower-shift/saw.jpg">
-<meta property="og:image:alt" content="Sabiha Gökçen airport in Tower Shift">
+<meta property="og:image" content="https://ydlgr.github.io/canyon-line-play/tower-shift/dusk.webp">
+<meta property="og:image:alt" content="A jet on final approach beside a control tower at sunset">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -20,7 +20,7 @@
 body{margin:0;color:#f3f9ff;background:#0b1c2d;font:16px/1.45 system-ui,sans-serif;overflow:hidden;touch-action:none}
 canvas{display:block;outline:none}
 main{position:fixed;inset:0;display:grid;align-content:center;padding:5vh 8vw;
-background:linear-gradient(90deg,rgba(6,19,32,.98),rgba(6,19,32,.78) 44%,rgba(6,19,32,.13)),url("saw.jpg") 64% center/cover}
+background:linear-gradient(90deg,rgba(6,19,32,.98),rgba(6,19,32,.68) 34%,rgba(6,19,32,0) 65%),url("dusk.webp") 80% 42%/cover}
 header{display:flex;align-items:center;gap:.32em;font-size:clamp(28px,5.6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
 header img{width:1.55em;border-radius:22%}
 header span{color:#ffbc4c}
@@ -33,7 +33,7 @@ progress::-webkit-progress-value{background:#ffbc4c}
 progress::-moz-progress-bar{background:#ffbc4c}
 small{display:block;font-size:14px;color:#d4e4f0;min-height:3em}
 #notice{max-width:34rem;overflow-wrap:anywhere;max-height:42vh;overflow:auto;touch-action:pan-y}
-@media (orientation:portrait){main{background-image:linear-gradient(0deg,#071929 9%,rgba(7,25,41,.85) 47%,rgba(7,25,41,.12)),url("saw.jpg");align-content:end;padding-bottom:13vh}
+@media (orientation:portrait){main{background-image:linear-gradient(0deg,#071929 9%,rgba(7,25,41,.85) 47%,rgba(7,25,41,.12)),url("dusk.webp");background-position:72% center;align-content:end;padding-bottom:13vh}
 header{font-size:8.7vw}}
 </style>
 </head>
@@ -51,7 +51,7 @@ header{font-size:8.7vw}}
 </main>
 <script src="index.js"></script>
 <script>
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":30426696,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":30625360,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 async function start() {
   const params = new URLSearchParams(location.search);
   const test = params.get("test") === "phone" && params.get("airport") === "SAW";

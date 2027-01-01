@@ -40,7 +40,7 @@ a{color:#8fa3ac;position:fixed;right:24px;bottom:18px;font-size:12px}
 <script>
 /* The two large files arrive compressed and in pieces. This puts them back together
    while they download, so the engine sees them as the files it asks for. */
-const PACKED={"index.pck": {"parts": ["pck-1baab2f0f7e1.bin", "pck-9dd06e073acb.bin", "pck-b09e71aab0bd.bin", "pck-34ae334d9b16.bin", "pck-0b67d6c59ae4.bin", "pck-b3c507c41286.bin", "pck-99092e9203be.bin", "pck-d29fe37c6c2b.bin", "pck-62edff3a6c88.bin", "pck-0c4bc371e055.bin", "pck-4a710be4221b.bin", "pck-87931505d59c.bin", "pck-54fe90f37858.bin", "pck-3055ffe68eec.bin"], "size": 321490712, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
+const PACKED={"index.pck": {"parts": ["pck-dec6b59a22e5.bin", "pck-d1c49368bd1e.bin", "pck-0034b41ffd65.bin", "pck-6bc8dc407ecc.bin", "pck-1d97cf52425a.bin", "pck-41050a7182dd.bin", "pck-6a18507caaba.bin", "pck-e640b09265ff.bin", "pck-25dfc73a37d7.bin", "pck-6c9407b6e7ad.bin", "pck-cb9c1c6633ed.bin", "pck-b3c82e791331.bin", "pck-748594234f74.bin", "pck-9efa1bd16312.bin"], "size": 325629876, "type": "application/octet-stream"}, "index.wasm": {"parts": ["wasm-b91b337b0207.bin"], "size": 9519862, "type": "application/wasm"}};
 const note=document.getElementById('note'),bar=document.getElementById('bar'),fill=document.getElementById('fill'),cover=document.getElementById('cover');
 const total=Object.values(PACKED).reduce((n,f)=>n+f.size,0);
 const mb=n=>Math.round(n/1e6);
@@ -108,7 +108,7 @@ window.gameReady=function(){document.title='King’s Night — Last Night in Ams
 </script>
 <script src="index.js"></script>
 <script>
-const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":383924956,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":388059728,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 function begin(){
   const missing=Engine.getMissingFeatures({threads:false});
   if(missing.length||!window.DecompressionStream){stop('This browser is too old for the game. Try the latest Chrome or Edge.');return;}
